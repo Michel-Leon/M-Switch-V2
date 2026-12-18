@@ -1,6 +1,6 @@
 Attribute VB_Name = "M�dulo4"
 Public Sub SM624_Click()
-   Dato1 = "01"
+   Dato1 = "01" ' indicador de celda
     With thisworkbook.sheets("Panel")
         .Range("DK89").Value = "17,5kV"
         .Range("DK97").Value = "630 A"
@@ -10,8 +10,8 @@ Public Sub SM624_Click()
     End With
     msgbox "Modulo de Diseño habilitado.", vbInformation, "SM624"
 End Sub
-Public Sub SM636_Click()
-    Dato1 = "" 
+Public Sub SM636_Click() 
+    Dato1 = "02"  ' indicador de celda
     With thisworkbook.sheets("Panel")
         .Range("DK89").Value = "34,5kV"
         .Range("DK97").Value = "630A"
@@ -19,7 +19,7 @@ Public Sub SM636_Click()
         .Range("DK113").Value = "AIS"
         .Range("DK121").Value = "SF6"
     End With
-     msgbox "Modulo de Diseño Inhabilitado.", vbCritical, "SM636"
+     msgbox "Modulo en desarrollo.", vbCritical, "SM636"
 End Sub
 Public Sub Premset_Click()
     Dato1 = ""

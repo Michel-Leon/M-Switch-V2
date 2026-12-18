@@ -22,28 +22,41 @@ Private Sub UserForm_Initialize()
     Me.StartUpPosition = 0  ' Manual, para poder controlar posici?n
     Me.Top = (Application.Height - Me.Height) / 2
     Me.Left = (Application.Width - Me.Width) / 2
-    Me.OptionButton1.Value = True
-    Me.OptionButton6.Value = True
-    Me.OptionButton9.Value = True
-    Me.OptionButton10.Value = True
-    Me.OptionButton12.Value = True
-    Me.OptionButton15.Value = True
-    Me.OptionButton17.Value = True
-    Me.OptionButton19.Value = True
-    Me.OptionButton23.Value = True
-    Me.OptionButton27.Value = True 
-    Me.OptionButton30.Value = True
-    Me.OptionButton47.Value = True
-    Me.OptionButton54.Value = True
-    Me.OptionButton58.Value = True
-    Me.OptionButton60.Value = True
-    Me.OptionButton62.Value = True
-    Me.OptionButton65.Value = True
-    Me.OptionButton66.Value = false 'conexion a al izquierda
-    Me.OptionButton79.Value = True
-    Me.Rf1.Caption = "SM61D1JHD6X7CDM1A"
-    Me.Ct1.Caption = "1"
-    MSGBOX posicion
+    if Dato1 = "01" then 
+        Me.OptionButton1.Value = True
+        ' solo se habilitran en 36
+            Me.OptionButton94.Enabled = false
+            Me.OptionButton95.Enabled = false
+            Me.OptionButton96.Enabled = false
+            Me.OptionButton97.Enabled = false
+            Me.OptionButton98.Enabled = false
+            Me.OptionButton99.Enabled = false
+            Me.OptionButton100.Enabled = false
+        ' Cambia el contenido de los option button segun la celda
+            Me.OptionButton91.Caption = ""
+        '---------------------------------------
+        Me.OptionButton6.Value = True
+        Me.OptionButton9.Value = True
+        Me.OptionButton10.Value = True
+        Me.OptionButton12.Value = True
+        Me.OptionButton15.Value = True
+        Me.OptionButton17.Value = True
+        Me.OptionButton19.Value = True
+        Me.OptionButton23.Value = True
+        Me.OptionButton27.Value = True 
+        Me.OptionButton30.Value = True
+        Me.OptionButton47.Value = True
+        Me.OptionButton54.Value = True
+        Me.OptionButton58.Value = True
+        Me.OptionButton60.Value = True
+        Me.OptionButton62.Value = True
+        Me.OptionButton65.Value = True
+        Me.OptionButton66.Value = false 'conexion a al izquierda
+        Me.OptionButton79.Value = True
+        Me.Rf1.Caption = "SM61D1JHD6X7CDM1A"
+        Me.Ct1.Caption = "1"
+    elseif  Dato1 = "02" 
+    'MSGBOX posicion
 End Sub
 Private Sub SetRef(ByVal isChecked As Boolean, _
                     ByRef refCtl As MSForms.Label, _
@@ -255,22 +268,22 @@ End Sub
         SetRef OptionButton60.Value, Me.Rf12, Me.Ct12, "", ""
     End Sub
 '============= L)
-Private Sub OptionButton61_Click()
-    SetRef OptionButton61.Value, Me.Rf13, Me.Ct13, "EMS59572", "1"
-End Sub
-Private Sub OptionButton62_Click()
-    SetRef OptionButton62.Value, Me.Rf13, Me.Ct13, "", ""
-End Sub
+    Private Sub OptionButton61_Click()
+        SetRef OptionButton61.Value, Me.Rf13, Me.Ct13, "EMS59572", "1"
+    End Sub
+    Private Sub OptionButton62_Click()
+        SetRef OptionButton62.Value, Me.Rf13, Me.Ct13, "", ""
+    End Sub
 '============= M)
-Private Sub OptionButton63_Click()
-    SetRef OptionButton63.Value, Me.Rf14, Me.Ct14, "KIT-ZOCALO-400-SM6-24", "1"
-End Sub
-Private Sub OptionButton64_Click()
-    SetRef OptionButton64.Value, Me.Rf14, Me.Ct14, "KIT-ZOCALO-600-SM6-24", "1"
-End Sub
-Private Sub OptionButton65_Click()
-    SetRef OptionButton65.Value, Me.Rf14, Me.Ct14, "", ""
-End Sub
+    Private Sub OptionButton63_Click()
+        SetRef OptionButton63.Value, Me.Rf14, Me.Ct14, "KIT-ZOCALO-400-SM6-24", "1"
+    End Sub
+    Private Sub OptionButton64_Click()
+        SetRef OptionButton64.Value, Me.Rf14, Me.Ct14, "KIT-ZOCALO-600-SM6-24", "1"
+    End Sub
+    Private Sub OptionButton65_Click()
+        SetRef OptionButton65.Value, Me.Rf14, Me.Ct14, "", ""
+    End Sub
 
 
 Private Sub Registar_Click()
