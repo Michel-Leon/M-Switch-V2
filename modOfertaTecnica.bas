@@ -30,7 +30,7 @@ Private Const LST_REF As String = "G"
 ' Texto de la fila de encabezado. {n} se reemplaza por el numero del item.
 Private Const FORMATO_ENCABEZADO As String = "Celda S{n}H{n}"
 ' Marca de la celda principal (fila n.1)
-Private Const MARCA_CELDA As String = "CTS"
+Private Const MARCA_CELDA As String = "SE"
 
 '==========================================================
 ' API PUBLICA

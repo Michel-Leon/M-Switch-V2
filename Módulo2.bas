@@ -69,8 +69,8 @@ Sub Asignar_Posicion_Unifilar(posicion As Long, codigoRef As String, anchoBloque
     If posicion < 1 Or posicion > NUM_POSICIONES Then
         MsgBox "Posicion no valida (1 a " & NUM_POSICIONES & ").", vbExclamation: Exit Sub
     End If
-    If anchoBloque <> 17 And anchoBloque <> 34 Then
-        MsgBox "Ancho de bloque no valido. Debe ser 17 o 34.", vbExclamation: Exit Sub
+    If anchoBloque <> 17 And anchoBloque <> 34 And anchoBloque <> 51 Then
+        MsgBox "Ancho de bloque no valido. Debe ser 17, 34 o 51.", vbExclamation: Exit Sub
     End If
     
     Set wsCtrl = ThisWorkbook.Sheets(NOMBRE_HOJA_CONTROL)
