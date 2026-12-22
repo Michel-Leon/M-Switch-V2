@@ -803,7 +803,7 @@ Private Sub Registar_Click()
         'referencia
             .Cells(171, col).Value = Me.Rf1.Caption
     End With
-   
+
     MsgBox "Datos Cargados a la ficha tecnica", vbInformation, "Aviso"
     Codigo_unifilar
     Oferta_Tecnica 
@@ -812,70 +812,70 @@ Private Sub Registar_Click()
 End Sub
 ' tomar valores para codigo bloque unifilar
 Public Sub Codigo_unifilar()
-    Dim codigo_DM1A As String
-    Dim Cond1 As Boolean, Cond2 As Boolean, Cond3 As Boolean
-    Dato2 = "04"
-    If Me.OptionButton17.Value = True Then
-        Dato3 = "01"
-    ElseIf Me.OptionButton16.Value = True Then
-        Dato3 = "02"
-    End If
-    ' Condición 1
-    Cond1 = HayActivoEnLista(42,43,44,45,46,47,48,81,82,83,84,85,86,87,88,89,90)
-    ' Condición 2 (el 54 = "No", por eso no está en la lista)
-    Cond2 = HayActivoEnLista(49, 50, 51, 52, 53, 69, 72, 71, 70, 78, 75, 74, 73, 77, 76)
-    ' Condición 3 (el 58 = "No", por eso no está en la lista)
-    Cond3 = HayActivoEnLista(55, 56, 57)
-    If Cond1 And Cond2 And Cond3 Then
-        Dato4 = "03"
-    ElseIf Cond1 And Cond2 Then
-        Dato4 = "02"
-    ElseIf Cond1 Then
-        Dato4 = "01"
-    Else
-        Dato4 = ""
-    End If
-    if Me.OptionButton66.Value = True Then
-        Dato5 = "01"
-    elseIf Me.OptionButton67.Value = True Then
-        Dato5 = "02"
-    elseIf Me.OptionButton68.Value = True Then
-        Dato5 = "03"
-    Else
-        Dato5 = ""    
-    End If
-        'MsgBox "Dato1 = [" & Dato1 & "]" & vbCrLf & _
-           "Dato2 = [" & Dato2 & "]" & vbCrLf & _
-           "Dato3 = [" & Dato3 & "]" & vbCrLf & _
-           "Dato4 = [" & Dato4 & "]" & vbCrLf & _
-           "Dato5 = [" & Dato5 & "]" & vbCrLf & vbCrLf & _
-           "Codigo = " & codigo_DM1A, vbInformation, "Revision de variables"
-    codigo_DM1A = "UN_" & Dato1 & Dato2 & Dato3 & Dato4 & Dato5
-    If PosicionUnifilarActual = 0 Then
-        MsgBox "No se ha definido la posicion (H1-H9) para este bloque.", vbExclamation
+Dim codigo_DM1A As String
+Dim Cond1 As Boolean, Cond2 As Boolean, Cond3 As Boolean
+Dato2 = "04"
+If Me.OptionButton17.Value = True Then
+    Dato3 = "01"
+ElseIf Me.OptionButton16.Value = True Then
+    Dato3 = "02"
+End If
+' Condición 1
+Cond1 = HayActivoEnLista(42,43,44,45,46,47,48,81,82,83,84,85,86,87,88,89,90)
+' Condición 2 (el 54 = "No", por eso no está en la lista)
+Cond2 = HayActivoEnLista(49, 50, 51, 52, 53, 69, 72, 71, 70, 78, 75, 74, 73, 77, 76)
+' Condición 3 (el 58 = "No", por eso no está en la lista)
+Cond3 = HayActivoEnLista(55, 56, 57)
+If Cond1 And Cond2 And Cond3 Then
+    Dato4 = "03"
+ElseIf Cond1 And Cond2 Then
+    Dato4 = "02"
+ElseIf Cond1 Then
+    Dato4 = "01"
+Else
+    Dato4 = ""
+End If
+if Me.OptionButton66.Value = True Then
+    Dato5 = "01"
+elseIf Me.OptionButton67.Value = True Then
+    Dato5 = "02"
+elseIf Me.OptionButton68.Value = True Then
+    Dato5 = "03"
+Else
+    Dato5 = ""    
+End If
+    'MsgBox "Dato1 = [" & Dato1 & "]" & vbCrLf & _
+        "Dato2 = [" & Dato2 & "]" & vbCrLf & _
+        "Dato3 = [" & Dato3 & "]" & vbCrLf & _
+        "Dato4 = [" & Dato4 & "]" & vbCrLf & _
+        "Dato5 = [" & Dato5 & "]" & vbCrLf & vbCrLf & _
+        "Codigo = " & codigo_DM1A, vbInformation, "Revision de variables"
+codigo_DM1A = "UN_" & Dato1 & Dato2 & Dato3 & Dato4 & Dato5
+If PosicionUnifilarActual = 0 Then
+    MsgBox "No se ha definido la posicion (H1-H9) para este bloque.", vbExclamation
+    Exit Sub
+End If
+' Ancho del bloque segun Dato1
+Dim anchoBloque As Long
+Select Case Dato1
+    Case "01": anchoBloque = 34
+    Case "02": anchoBloque = 51
+    Case Else
+        MsgBox "Dato1 no valido (" & Dato1 & "). No se puede determinar el ancho del bloque.", vbExclamation
         Exit Sub
-    End If
-    ' Ancho del bloque segun Dato1
-    Dim anchoBloque As Long
-    Select Case Dato1
-        Case "01": anchoBloque = 34
-        Case "02": anchoBloque = 51
-        Case Else
-            MsgBox "Dato1 no valido (" & Dato1 & "). No se puede determinar el ancho del bloque.", vbExclamation
-            Exit Sub
-    End Select
-    Asignar_Posicion_Unifilar PosicionUnifilarActual, codigo_DM1A, anchoBloque
+End Select
+Asignar_Posicion_Unifilar PosicionUnifilarActual, codigo_DM1A, anchoBloque
 End Sub
 
 Private Function HayActivoEnLista(ParamArray numeros() As Variant) As Boolean
-    Dim n As Variant
-    For Each n In numeros
-        If Me.Controls("OptionButton" & n).Value = True Then
-            HayActivoEnLista = True
-            Exit Function
-        End If
-    Next n
-    HayActivoEnLista = False
+Dim n As Variant
+For Each n In numeros
+    If Me.Controls("OptionButton" & n).Value = True Then
+        HayActivoEnLista = True
+        Exit Function
+    End If
+Next n
+HayActivoEnLista = False
 End Function
 '========== Registrar en OFERTA TECNICA
 Public Sub Oferta_Tecnica()

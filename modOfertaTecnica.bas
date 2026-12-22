@@ -28,14 +28,12 @@ Private Const LST_MARCA As String = "F"
 Private Const LST_REF As String = "G"
 
 ' Texto de la fila de encabezado. {n} se reemplaza por el numero del item.
-Private Const FORMATO_ENCABEZADO As String = "Celda S{n}H{n}"
+Private Const FORMATO_ENCABEZADO As String = "Celda S1H{n}"
 ' Marca de la celda principal (fila n.1)
 Private Const MARCA_CELDA As String = "SE"
-
 '==========================================================
 ' API PUBLICA
 '==========================================================
-
 ' Escribe un paquete completo:
 '   fila n        -> BU = n, CB = S{n}H{n}                     (gris)
 '   fila n.1      -> la primera referencia, con descripcionCelda y marca CTS
@@ -139,13 +137,11 @@ Fin:
                "' y quedaron sin descripcion:" & faltantes, vbExclamation
     End If
 End Function
-
 ' Cantidad como texto; si viene vacia se asume 1.
 Private Function CantidadTexto(ByVal valor As Variant) As String
     CantidadTexto = Trim$(CStr(valor))
     If Len(CantidadTexto) = 0 Then CantidadTexto = "1"
 End Function
-
 ' Borra todos los items del rango y deja el formato en blanco.
 Public Sub LimpiarOfertaTecnica()
     Dim ws As Worksheet, f As Long, col As Variant
@@ -163,11 +159,9 @@ Public Sub LimpiarOfertaTecnica()
     Next f
     Application.ScreenUpdating = True
 End Sub
-
 '==========================================================
 ' FUNCIONES DE APOYO
 '==========================================================
-
 ' Busca la referencia en el listado (sin distinguir mayusculas).
 ' Devuelve True y llena desc y marca si la encuentra.
 Private Function BuscarEnListado(ByVal ref As String, ByRef desc As String, _
@@ -185,14 +179,12 @@ Private Function BuscarEnListado(ByVal ref As String, ByRef desc As String, _
         End If
     Next f
 End Function
-
 Private Function HojaExiste(ByVal nombre As String) As Boolean
     Dim sh As Object
     On Error Resume Next
     Set sh = ThisWorkbook.Worksheets(nombre)
     HojaExiste = Not sh Is Nothing
 End Function
-
 ' Primera fila del bloque siguiente al ultimo item escrito en BU.
 ' Devuelve 0 si el rango esta lleno.
 Private Function SiguienteFila(ws As Worksheet) As Long
@@ -210,7 +202,6 @@ Private Function SiguienteFila(ws As Worksheet) As Long
     Next f
     SiguienteFila = FILA_INICIO
 End Function
-
 ' Primera fila de la linea visual siguiente. Si BU esta combinada
 ' verticalmente (por ejemplo 3 filas por linea), salta el bloque completo.
 Private Function FilaSiguiente(ws As Worksheet, ByVal fila As Long) As Long
@@ -218,7 +209,6 @@ Private Function FilaSiguiente(ws As Worksheet, ByVal fila As Long) As Long
     Set blq = ws.Range(COL_ITEM & fila).MergeArea
     FilaSiguiente = blq.Row + blq.Rows.Count
 End Function
-
 ' Mayor item principal (entero, sin punto) registrado en BU.
 Private Function UltimoGrupo(ws As Worksheet) As Long
     Dim f As Long, txt As String, maxN As Long
@@ -230,19 +220,16 @@ Private Function UltimoGrupo(ws As Worksheet) As Long
     Next f
     UltimoGrupo = maxN
 End Function
-
 ' Lee el item de BU como texto (coma decimal -> punto).
 Private Function LeerItem(ws As Worksheet, ByVal fila As Long) As String
     LeerItem = Replace(Trim$(CStr(ws.Range(COL_ITEM & fila).Value)), ",", ".")
 End Function
-
 ' Escribe como TEXTO: 1.10 no se convierte en 1.1 ni en fecha,
 ' y referencias numericas largas no pasan a notacion cientifica.
 Private Sub EscribirTexto(celda As Range, ByVal valor As String)
     celda.MergeArea.NumberFormat = "@"
     celda.Value = valor
 End Sub
-
 ' Encabezado: fondo #D9D9D9, letra #808080. Normal: fondo blanco, letra negra.
 Private Sub AplicarFormatoFila(ws As Worksheet, ByVal fila As Long, ByVal esEncabezado As Boolean)
     Dim col As Variant, rng As Range

@@ -18,17 +18,119 @@ Attribute VB_Exposed = False
 
 Private Sub UserForm_Initialize()
     'Tama?o de la ventana
-    Me.Height = 650
+    Me.Height = 700
     Me.Width = 932
      ' Centrar en la pantalla
     Me.StartUpPosition = 0  ' Manual, para poder controlar posici?n
     Me.Top = (Application.Height - Me.Height) / 2
     Me.Left = (Application.Width - Me.Width) / 2
-    Me.OptionButton1.Value = True
-    Me.OptionButton7.Value = True
-    Me.OptionButton9.Value = True
-    Me.OptionButton10.Value = True
-    Me.OptionButton12.Value = True
+    If Dato1 = "01" then
+        Me.OptionButton1.Value = True
+        Me.OptionButton7.Value = True
+        Me.OptionButton9.Value = True
+        Me.OptionButton10.Value = True
+        Me.OptionButton12.Value = True
+        'A)
+            Me.OptionButton14.Caption = "5/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton15.Caption = "7.5/5A Clase 0.5s10VA 17,5kV"
+            Me.OptionButton16.Caption = "10/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton17.Caption = "15/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton18.Caption = "20/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton19.Caption = "25/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton20.Caption = "30/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton21.Caption = "40/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton22.Caption = "50/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton23.Caption = "60/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton24.Caption = "70/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton25.Caption = "80/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton26.Caption = "100/5A Clase 0.5s 10VA 17,5kV"
+            Me.OptionButton27.Caption = "5/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton28.Caption = "7.5/5A Clase 0.2s10VA 17,5kV"
+            Me.OptionButton29.Caption = "10/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton30.Caption = "15/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton31.Caption = "20/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton32.Caption = "25/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton33.Caption = "30/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton34.Caption = "40/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton35.Caption = "50/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton36.Caption = "60/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton37.Caption = "70/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton38.Caption = "80/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton39.Caption = "100/5A Clase 0.2s 10VA 17,5kV"
+            Me.OptionButton40.Caption = "NO"
+        'B) 
+            Me.OptionButton41.Caption = "13200√3/120√3 CL 0.2 10VA 17,5kV"
+            Me.OptionButton42.Caption = "13200√3/120√3 CL 0.5 10VA "
+            Me.OptionButton43.Caption = "13200√3/120√3 CL 3P 10VA "
+            Me.OptionButton44.Caption = "13200√3/120√3 N1: 0.5 N2:3P 10VA "
+            Me.OptionButton45.Caption = "13200v3/120v3 N1:CL 0.2 N2:3P 10VA "
+            Me.OptionButton74.Caption = "13800√3/120√3 CL 0.2 10VA"
+            Me.OptionButton75.Caption = "13800√3/120√3 CL 0.5 10VA "
+            Me.OptionButton76.Caption = "13800√3/120√3 CL 3P 10VA "
+            Me.OptionButton77.Caption = "13800√3/120√3 N1:CL 0.2 N2:3P 10VA "
+            Me.OptionButton78.Caption = "13800√3 : 120√3 N1: CL0.5 N2: 3P 10VA"
+            Me.OptionButton79.Caption = "11400√3/120√3 CL 0.2 10VA"
+            Me.OptionButton80.Caption = "11400√3/120√3 CL 0.5 10VA"
+            Me.OptionButton81.Caption = "11400√3/120√3 CL 3P 10VA"
+            Me.OptionButton82.Caption = "11400√3/120√3 N1:CL 0.2 N2:3P 10VA"
+            Me.OptionButton83.Caption = "11400√3/120√3 CL 0.2 10VA"
+            Me.OptionButton40.Caption = "No"
+    elseif Dato1 = "02" then
+        Me.OptionButton1.Value = false
+        Me.OptionButton12.Value = false
+
+        Me.OptionButton9.Value = True
+        Me.OptionButton10.Value = True
+        Me.OptionButton85.Value = True
+        Me.OptionButton86.Value = True
+        Me.OptionButton87.Value = True
+        'A)
+            Me.OptionButton14.Caption = "5/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton15.Caption = "7.5/5A Clase 0.5s10VA 36kV"
+            Me.OptionButton16.Caption = "10/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton17.Caption = "15/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton18.Caption = "20/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton19.Caption = "25/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton20.Caption = "30/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton21.Caption = "40/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton22.Caption = "50/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton23.Caption = "60/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton24.Caption = "70/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton25.Caption = "80/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton26.Caption = "100/5A Clase 0.5s 10VA 36kV"
+            Me.OptionButton27.Caption = "5/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton28.Caption = "7.5/5A Clase 0.2s10VA 36kV"
+            Me.OptionButton29.Caption = "10/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton30.Caption = "15/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton31.Caption = "20/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton32.Caption = "25/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton33.Caption = "30/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton34.Caption = "40/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton35.Caption = "50/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton36.Caption = "60/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton37.Caption = "70/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton38.Caption = "80/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton39.Caption = "100/5A Clase 0.2s 10VA 36kV"
+            Me.OptionButton40.Caption = "NO"
+        'B) 
+            Me.OptionButton41.Caption = "34500√3/120√3V CL0.2 10VA 36kV"
+            Me.OptionButton42.Caption = " 34500√3/120√3V CL0.5 10VA 36kV"
+            Me.OptionButton43.Caption = "34500√3/120√3V CL3P 10VA 36kV"
+            Me.OptionButton44.Caption = "34500√3/120√3V N1: 0.5 N2:3P 10VA 36kV"
+            Me.OptionButton45.Caption = "34500√3/120√3 V N1:0.2 N2:3P 10VA36kV"
+            Me.OptionButton74.Caption = "NO"
+            Me.OptionButton75.Visible = false
+            Me.OptionButton76.Visible = false
+            Me.OptionButton77.Visible = false
+            Me.OptionButton78.Visible = false
+            Me.OptionButton79.Visible = false
+            Me.OptionButton80.Visible = false
+            Me.OptionButton81.Visible = false
+            Me.OptionButton82.Visible = false
+            Me.OptionButton83.Visible = false
+            Me.OptionButton40.Visible = false
+           
+    end if 
 End Sub
 Private Sub SetRef(ByVal isChecked As Boolean, _
                     ByRef refCtl As MSForms.Label, _
@@ -58,104 +160,218 @@ End Sub
     End Sub
 '============= A)
     Private Sub OptionButton14_Click()
-        setRef optionButton14.value, Me.Rf2, Me.Ct2,"CTMT_17,5_5/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton14.value, Me.Rf2, Me.Ct2,"CTMT_17,5_5/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton14.value, Me.Rf2, Me.Ct2,"CTMT_34,5_5/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton15_Click()
-        setRef optionButton15.value, Me.Rf2, Me.Ct2,"CTMT_17,5_7.5/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton15.value, Me.Rf2, Me.Ct2,"CTMT_17,5_7.5/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton15.value, Me.Rf2, Me.Ct2,"CTMT_34,5_7.5/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton16_Click()
-        setRef optionButton16.value, Me.Rf2, Me.Ct2,"CTMT_17,5_10/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton16.value, Me.Rf2, Me.Ct2,"CTMT_17,5_10/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton16.value, Me.Rf2, Me.Ct2,"CTMT_34,5_10/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton17_Click()
-        setRef optionButton17.value, Me.Rf2, Me.Ct2,"CTMT_17,5_15/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton17.value, Me.Rf2, Me.Ct2,"CTMT_17,5_15/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton17.value, Me.Rf2, Me.Ct2,"CTMT_34,5_15/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton18_Click()
-        setRef optionButton18.value, Me.Rf2, Me.Ct2,"CTMT_17,5_20/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton18.value, Me.Rf2, Me.Ct2,"CTMT_17,5_20/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton18.value, Me.Rf2, Me.Ct2,"CTMT_34,5_20/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton19_Click()
-        setRef optionButton19.value, Me.Rf2, Me.Ct2,"CTMT_17,5_25/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton19.value, Me.Rf2, Me.Ct2,"CTMT_17,5_25/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton19.value, Me.Rf2, Me.Ct2,"CTMT_34,5_25/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton20_Click()
-        setRef optionButton20.value, Me.Rf2, Me.Ct2,"CTMT_17,5_30/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton20.value, Me.Rf2, Me.Ct2,"CTMT_17,5_30/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton20.value, Me.Rf2, Me.Ct2,"CTMT_34,5_30/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton21_Click()
-        setRef optionButton21.value, Me.Rf2, Me.Ct2,"CTMT_17,5_40/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton21.value, Me.Rf2, Me.Ct2,"CTMT_17,5_40/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton21.value, Me.Rf2, Me.Ct2,"CTMT_34,5_40/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton22_Click()
-        setRef optionButton22.value, Me.Rf2, Me.Ct2,"CTMT_17,5_50/5_5P20_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton22.value, Me.Rf2, Me.Ct2,"CTMT_17,5_50/5_5P20_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton22.value, Me.Rf2, Me.Ct2,"CTMT_34,5_50/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton23_Click()
-        setRef optionButton23.value, Me.Rf2, Me.Ct2,"CTMT_17,5_60/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton23.value, Me.Rf2, Me.Ct2,"CTMT_17,5_60/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton23.value, Me.Rf2, Me.Ct2,"CTMT_34,5_60/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton24_Click()
+        if Dato1 = "01" then 
         setRef optionButton24.value, Me.Rf2, Me.Ct2,"CTMT_17,5_70/5_0.5S_BR","3"
+    elseif Dato1 = "02" then
+        setRef optionButton24.value, Me.Rf2, Me.Ct2,"CTMT_34,5_70/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton25_Click()
-        setRef optionButton25.value, Me.Rf2, Me.Ct2,"CTMT_17,5_80/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton25.value, Me.Rf2, Me.Ct2,"CTMT_17,5_80/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton25.value, Me.Rf2, Me.Ct2,"CTMT_34,5_80/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton26_Click()
-        setRef optionButton26.value, Me.Rf2, Me.Ct2,"CTMT_17,5_15/5_0.5S_BR","3"
+        if Dato1 = "01" then 
+            setRef optionButton26.value, Me.Rf2, Me.Ct2,"CTMT_17,5_100/5_0.2S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton26.value, Me.Rf2, Me.Ct2,"CTMT_34,5_100/5_0.5S_BR","3"
     end sub
     Private Sub OptionButton27_Click()
-        SetRef OptionButton27.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_100/5_0.5S_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton27.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_100/5_0.5S_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton27.value, Me.Rf2, Me.Ct2, "CTMT_34,5_100/5_0.5S_BR","3"
     End Sub
     Private Sub OptionButton28_Click()
-        SetRef OptionButton28.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_7.5/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton28.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_7.5/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton28.value, Me.Rf2, Me.Ct2, "CTMT_34,5_5/5_0.2S_BR","3"
     End Sub
     Private Sub OptionButton29_Click()
-        SetRef OptionButton29.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_10/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton29.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_10/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton29.value, Me.Rf2, Me.Ct2, "CTMT_34,5_10/5_0.2S_BR", "3"
     End Sub
     Private Sub OptionButton30_Click()
-        SetRef OptionButton30.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_15/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton30.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_15/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton30.value, Me.Rf2, Me.Ct2, "CTMT_34,5_20/5_0.2S_BR","3"
     End Sub
     Private Sub OptionButton31_Click()
-        SetRef OptionButton31.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_20/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton31.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_20/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton31.value, Me.Rf2, Me.Ct2, "CTMT_34,5_25/5_0.2S_BR","3"
     End Sub
     Private Sub OptionButton32_Click()
-        SetRef OptionButton32.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_25/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton32.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_25/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton32.value, Me.Rf2, Me.Ct2, "CTMT_34,5_30/5_0.2S_BR","3"
     End Sub
     Private Sub OptionButton33_Click()
-        SetRef OptionButton33.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_30/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton33.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_30/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton33.value, Me.Rf2, Me.Ct2, "CTMT_34,5_40/5_0.2S_BR","3"
+        end if
     End Sub
     Private Sub OptionButton34_Click()
-        SetRef OptionButton34.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_40/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton34.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_40/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton34.value, Me.Rf2, Me.Ct2, "CTMT_34,5_40/5_0.2S_BR","3"
+        end if
     End Sub
     Private Sub OptionButton35_Click()
-        SetRef OptionButton35.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_50/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton35.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_50/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton35.value, Me.Rf2, Me.Ct2, "CTMT_34,5_50/5_0.2S_BR","3"
+        end if
     End Sub
     Private Sub OptionButton36_Click()
-        SetRef OptionButton36.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_60/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton36.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_60/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton36.value, Me.Rf2, Me.Ct2,"CTMT_34,5_60/5_0.2S_BR", "3"
+        end if
     End Sub
     Private Sub OptionButton37_Click()
-        SetRef OptionButton37.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_70/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton37.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_70/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            setRef optionButton37.value, Me.Rf2, Me.Ct2,"CTMT_34,5_70/5_0.2S_BR","3"
+        end if
     End Sub
     Private Sub OptionButton38_Click()
-        SetRef OptionButton38.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_80/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton38.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_80/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            SetRef OptionButton38.Value, Me.Rf2, Me.Ct2, "CTMT_34,5_80/5_0.2S_BR", "3"
+        end if
     End Sub
     Private Sub OptionButton39_Click()
-        SetRef OptionButton39.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_100/5_0.2s_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton39.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_100/5_0.2s_BR", "3"
+        elseif Dato1 = "02" then
+            SetRef OptionButton39.Value, Me.Rf2, Me.Ct2, "CTMT_34,5_100/5_0.2S_BR", "3"
+        end if
     End Sub
     Private Sub OptionButton40_Click()
-        SetRef OptionButton40.Value, Me.Rf2, Me.Ct2, "", ""
+        if Dato1 = "01" then 
+            SetRef OptionButton40.Value, Me.Rf2, Me.Ct2, "", ""
+        elseif Dato1 = "02" then
+            SetRef OptionButton40.Value, Me.Rf2, Me.Ct2, "", ""
+        end if
     End Sub
 '============= B)
     Private Sub OptionButton41_Click()
-        SetRef OptionButton41.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.2_BR", "3"
+        if Dato1 = "01" then
+            SetRef OptionButton41.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.2_BR", "3"
+        elseif Dato1 ="02" then
+            SetRef OptionButton41.Value, Me.Rf3, Me.Ct3, "PTMT_34,5_13,2/120_0.2_AL", "3"
+        end if 
     End Sub
     Private Sub OptionButton42_Click()
-        SetRef OptionButton42.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.5_BR", "3"
+        if Dato1 = "01" then
+            SetRef OptionButton42.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.5_BR", "3"
+        elseif Dato1 ="02" then
+            SetRef OptionButton42.Value, Me.Rf3, Me.Ct3, "PTMT_34,5_13,2/120_0.5_AL", "3"
+        end if
     End Sub
     Private Sub OptionButton43_Click()
-        SetRef OptionButton43.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_3P_BR", "3"
+        if Dato1 = "01" then
+            SetRef OptionButton43.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_3P_BR", "3"
+        elseif Dato = "02" then
+            SetRef OptionButton43.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_3P_BR", "3"
+        end if 
     End Sub
     Private Sub OptionButton44_Click()
-        SetRef OptionButton44.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.5_3P_BR", "3"
+        if Dato1 = "01" then
+            SetRef OptionButton44.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.5_3P_BR", "3"
+        elseif Dato = "02" then
+            SetRef OptionButton44.Value, Me.Rf3, Me.Ct3, "PTMT_34,5_13,2/120_3P_AL", "3"
+        end if 
     End Sub
     Private Sub OptionButton45_Click()
-        SetRef OptionButton45.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.2_3P_BR", "3"
+        if Dato1 = "01" then
+            SetRef OptionButton45.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.2_3P_BR", "3"
+        elseif Dato = "02" then
+           SetRef OptionButton45.Value, Me.Rf3, Me.Ct3, "PTMT_34,5_13,2/120_0.5_3P_BR", "3" 
+        end if
     End Sub
     Private Sub OptionButton74_Click()
-        SetRef OptionButton74.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,8/120_0.2_BR", "3"
+        if Dato1 = "01" then 
+            SetRef OptionButton74.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,8/120_0.2_BR", "3"
+        elseif Dato = "02" then
+            SetRef OptionButton74.Value, Me.Rf3, Me.Ct3, "PTMT_34,5_13,2/120_0.2_3P_BR", "3"
+        end if 
     End Sub
     private Sub OptionButton75_Click()
         SetRef OptionButton75.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,8/120_0.5_BR", "3"
@@ -263,6 +479,8 @@ Private Sub Registar_Click()
                 .Range("CZ32").Value = "17.5 kV"
             ElseIf Me.OptionButton2.Value = True Then
                 .Range("CZ32").Value = "24 kV"
+            elseif Me.OptionButton85.Value = True Then
+                .Range("CZ32").Value = "36 kV"
             End If
         '============= 2)
             If Me.OptionButton3.Value = True Then 'Voltaje de operacion
@@ -271,6 +489,8 @@ Private Sub Registar_Click()
                 .Range("CZ36").Value = "13.2  kV"
             ElseIf Me.OptionButton5.Value = True Then
                 .Range("CZ36").Value = "13.8 kV"
+            ElseIf Me.OptionButton86.Value = True Then
+                .Range("CZ36").Value = "34.5 kV"
             End If
         '============= 3)
             If Me.OptionButton6.Value = True Then 'Corriente
@@ -289,7 +509,27 @@ Private Sub Registar_Click()
                 .Range("DA114").Value = "AC-AFL 12,5kA/1s"
             ElseIf Me.OptionButton13.Value = True Then
                 .Range("DA114").Value = "IAC-AFLR 12,5kA/1s"
+            ElseIf Me.OptionButton88.Value = True Then
+                .Range("DA114").Value = "IAC-AFL 16A/1s"
+            ElseIf Me.OptionButton87.Value = True Then
+                .Range("DA114").Value = "IAC-AFLR 16kA/1s"
             End If
+        '=== ADICIONALES QUE NO DEPENDEN DE LA SELECCION
+            IF Dato1 = "01" then
+                .Range("CZ68").Value = "38KV"
+                .Range("CZ72").Value = "52KA"
+                .Range("DA86").Value = "2000 mm"
+                .Range("DA86").Value = "750 mm"
+                .Range("DA86").Value = "1400 mm"
+                .Range("DA98").Value = ""
+            elseif Dato2 = "02" then 
+                .Range("CZ68").Value = "70 KV"
+                .Range("CZ72").Value = "41 KA"
+                .Range("DA86").Value = "2250 mm"
+                .Range("DA86").Value = "750 mm"
+                .Range("DA86").Value = "1750 mm"
+                .Range("DA98").Value = "400 KG"
+            end if 
         '============= Columna destino según posicion (H1=HE, H2=HG ... H9=HU)
             Dim nPos As Long, col As Long
             nPos = Val(Replace(UCase(CStr(posicion)), "H", ""))   'acepta 1..9 o "H1".."H9"
@@ -299,75 +539,170 @@ Private Sub Registar_Click()
             End If
             col = .Range("HE1").Column + (nPos - 1) * 2
         '============= A)
-            If Me.OptionButton14.Value = True Then
-                 .Cells(158, col).Value = "5A Clase 0.5s 10VA 17,5kV"
-            ElseIf Me.OptionButton15.Value = True Then
-                .Cells(158, col).Value = "7.5/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton16.Value = True Then
-                .Cells(158, col).Value = "10/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton17.Value = True Then
-                .Cells(158, col).Value = "15/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton18.Value = True Then
-                .Cells(158, col).Value = "20/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton19.Value = True Then
-                .Cells(158, col).Value = "25/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton20.Value = True Then
-                .Cells(158, col).Value = "30/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton21.Value = True Then
-                .Cells(158, col).Value = "40/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton22.Value = True Then
-                .Cells(158, col).Value = "50/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton23.Value = True Then
-                .Cells(158, col).Value = "60/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton24.Value = True Then
-                .Cells(158, col).Value = "70/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton25.Value = True Then
-                .Cells(158, col).Value = "80/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton26.Value = True Then
-                .Cells(158, col).Value = "100/5A Clase 0.5s10VA 17,5kV"
-            ElseIf Me.OptionButton27.Value = True Then
-                .Cells(158, col).Value = "5/5A Clase 0.2s 10VA 17,5kV"
-            ElseIf Me.OptionButton28.Value = True Then
-                .Cells(158, col).Value = "7.5/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton29.Value = True Then
-                .Cells(158, col).Value = "10/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton30.Value = True Then
-                .Cells(158, col).Value = "15/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton31.Value = True Then
-                .Cells(158, col).Value = "20/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton32.Value = True Then
-                .Cells(158, col).Value = "25/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton33.Value = True Then
-                .Cells(158, col).Value = "30/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton34.Value = True Then
-                .Cells(158, col).Value = "40/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton35.Value = True Then
-                .Cells(158, col).Value = "50/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton36.Value = True Then
-                .Cells(158, col).Value = "60/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton37.Value = True Then
-                .Cells(158, col).Value = "70/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton38.Value = True Then
-                .Cells(158, col).Value = "80/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton39.Value = True Then
-                .Cells(158, col).Value = "100/5A Clase 0.2s10VA 17,5kV"
-            ElseIf Me.OptionButton40.Value = True Then
-                .Cells(158, col).Value = "No Incluido"
-            End If
+            if Dato1 = "01" then 
+                If Me.OptionButton14.Value = True Then
+                    .Cells(158, col).Value = "5A Clase 0.5s 10VA 17,5kV"
+                ElseIf Me.OptionButton15.Value = True Then
+                    .Cells(158, col).Value = "7.5/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton16.Value = True Then
+                    .Cells(158, col).Value = "10/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton17.Value = True Then
+                    .Cells(158, col).Value = "15/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton18.Value = True Then
+                    .Cells(158, col).Value = "20/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton19.Value = True Then
+                    .Cells(158, col).Value = "25/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton20.Value = True Then
+                    .Cells(158, col).Value = "30/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton21.Value = True Then
+                    .Cells(158, col).Value = "40/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton22.Value = True Then
+                    .Cells(158, col).Value = "50/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton23.Value = True Then
+                    .Cells(158, col).Value = "60/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton24.Value = True Then
+                    .Cells(158, col).Value = "70/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton25.Value = True Then
+                    .Cells(158, col).Value = "80/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton26.Value = True Then
+                    .Cells(158, col).Value = "100/5A Clase 0.5s10VA 17,5kV"
+                ElseIf Me.OptionButton27.Value = True Then
+                    .Cells(158, col).Value = "5/5A Clase 0.2s 10VA 17,5kV"
+                ElseIf Me.OptionButton28.Value = True Then
+                    .Cells(158, col).Value = "7.5/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton29.Value = True Then
+                    .Cells(158, col).Value = "10/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton30.Value = True Then
+                    .Cells(158, col).Value = "15/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton31.Value = True Then
+                    .Cells(158, col).Value = "20/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton32.Value = True Then
+                    .Cells(158, col).Value = "25/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton33.Value = True Then
+                    .Cells(158, col).Value = "30/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton34.Value = True Then
+                    .Cells(158, col).Value = "40/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton35.Value = True Then
+                    .Cells(158, col).Value = "50/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton36.Value = True Then
+                    .Cells(158, col).Value = "60/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton37.Value = True Then
+                    .Cells(158, col).Value = "70/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton38.Value = True Then
+                    .Cells(158, col).Value = "80/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton39.Value = True Then
+                    .Cells(158, col).Value = "100/5A Clase 0.2s10VA 17,5kV"
+                ElseIf Me.OptionButton40.Value = True Then
+                    .Cells(158, col).Value = "No Incluido"
+                End If
+            elseif Dato1 = "02" then
+                If Me.OptionButton14.Value = True Then
+                    .Cells(158, col).Value = "5A Clase 0.5s 10VA 36kV"
+                ElseIf Me.OptionButton15.Value = True Then
+                    .Cells(158, col).Value = "7.5/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton16.Value = True Then
+                    .Cells(158, col).Value = "10/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton17.Value = True Then
+                    .Cells(158, col).Value = "15/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton18.Value = True Then
+                    .Cells(158, col).Value = "20/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton19.Value = True Then
+                    .Cells(158, col).Value = "25/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton20.Value = True Then
+                    .Cells(158, col).Value = "30/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton21.Value = True Then
+                    .Cells(158, col).Value = "40/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton22.Value = True Then
+                    .Cells(158, col).Value = "50/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton23.Value = True Then
+                    .Cells(158, col).Value = "60/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton24.Value = True Then
+                    .Cells(158, col).Value = "70/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton25.Value = True Then
+                    .Cells(158, col).Value = "80/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton26.Value = True Then
+                    .Cells(158, col).Value = "100/5A Clase 0.5s10VA 36kV"
+                ElseIf Me.OptionButton27.Value = True Then
+                    .Cells(158, col).Value = "5/5A Clase 0.2s 10VA 36kV"
+                ElseIf Me.OptionButton28.Value = True Then
+                    .Cells(158, col).Value = "7.5/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton29.Value = True Then
+                    .Cells(158, col).Value = "10/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton30.Value = True Then
+                    .Cells(158, col).Value = "15/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton31.Value = True Then
+                    .Cells(158, col).Value = "20/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton32.Value = True Then
+                    .Cells(158, col).Value = "25/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton33.Value = True Then
+                    .Cells(158, col).Value = "30/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton34.Value = True Then
+                    .Cells(158, col).Value = "40/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton35.Value = True Then
+                    .Cells(158, col).Value = "50/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton36.Value = True Then
+                    .Cells(158, col).Value = "60/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton37.Value = True Then
+                    .Cells(158, col).Value = "70/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton38.Value = True Then
+                    .Cells(158, col).Value = "80/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton39.Value = True Then
+                    .Cells(158, col).Value = "100/5A Clase 0.2s10VA 36kV"
+                ElseIf Me.OptionButton40.Value = True Then
+                    .Cells(158, col).Value = "No Incluido"
+                End If
+            end if 
         '============= B)
-            If Me.OptionButton41.Value = True Then
-                .Cells(159, col).Value = "PT Clase 0.2 10VA S.Normal 17,5kV"
-            ElseIf Me.OptionButton42.Value = True Then
-                .Cells(159, col).Value = "PT Clase 0.5 10VA S.Normal 17,5kV"
-            ElseIf Me.OptionButton43.Value = True Then
-                .Cells(159, col).Value = "PT Clase 3P 10VA S.Normal 17,5kV"
-            ElseIf Me.OptionButton44.Value = True Then
-                .Cells(159, col).Value = "PT N1: 0.5 N2:3P 10VA S.Normal 17,5kV"
-            ElseIf Me.OptionButton45.Value = True Then
-                .Cells(159, col).Value = "PT N1:Clase 0.2 N2: 3P 10VA S.Normal 17,5kV"
-            ElseIf Me.OptionButton46.Value = True Then
-                .Cells(159, col).Value = "No Incluido"
-            End If
+            if Dato1 = "01"
+                If Me.OptionButton41.Value = True Then
+                    .Cells(159, col).Value = "13200√3/120√3 CL 0.2 10VA 17,5kV"
+                ElseIf Me.OptionButton42.Value = True Then
+                    .Cells(159, col).Value = "13200√3/120√3 CL 0.5 10VA"
+                ElseIf Me.OptionButton43.Value = True Then
+                    .Cells(159, col).Value = "13200√3/120√3 CL 3P 10VA"
+                ElseIf Me.OptionButton44.Value = True Then
+                    .Cells(159, col).Value = "13200√3/120√3 N1: 0.5 N2:3P 10VA"
+                ElseIf Me.OptionButton45.Value = True Then
+                    .Cells(159, col).Value = "13200v3/120v3 N1:CL 0.2 N2:3P 10VA"
+                ElseIf Me.OptionButton74.Value = True Then
+                    .Cells(159, col).Value = "13800√3/120√3 CL 0.2 10VA"
+                ElseIf Me.OptionButton75.Value = True Then
+                    .Cells(159, col).Value = "13800√3/120√3 CL 0.5 10VA"
+                ElseIf Me.OptionButton76.Value = True Then
+                    .Cells(159, col).Value = "13800√3/120√3 CL 3P 10VA"
+                ElseIf Me.OptionButton77.Value = True Then
+                    .Cells(159, col).Value = "13800√3/120√3 N1:CL 0.2 N2:3P 10VA"
+                ElseIf Me.OptionButton78.Value = True Then
+                    .Cells(159, col).Value = "13800√3 : 120√3 N1: CL0.5 N2: 3P 10VA"
+                ElseIf Me.OptionButton79.Value = True Then
+                    .Cells(159, col).Value = "11400√3/120√3 CL 0.2 10VA"
+                ElseIf Me.OptionButton80.Value = True Then
+                    .Cells(159, col).Value = "11400√3/120√3 CL 0.5 10VA"
+                ElseIf Me.OptionButton81.Value = True Then
+                    .Cells(159, col).Value = "11400√3/120√3 CL 3P 10VA"
+                ElseIf Me.OptionButton82.Value = True Then
+                    .Cells(159, col).Value = "11400√3/120√3 N1:CL 0.2 N2:3P 10VA"
+                ElseIf Me.OptionButton83.Value = True Then
+                    .Cells(159, col).Value = "11400√3/120√3 CL 0.2 10VA"
+
+                ElseIf Me.OptionButton46.Value = True Then
+                    .Cells(159, col).Value = "No Incluido"
+                End If
+            elseif Dato1 = "02" then
+                If Me.OptionButton41.Value = True Then
+                    .Cells(159, col).Value = "34500√3/120√3V CL0.2 10VA 36kV"
+                ElseIf Me.OptionButton42.Value = True Then
+                    .Cells(159, col).Value = " 34500√3/120√3V CL0.5 10VA 36kV"
+                ElseIf Me.OptionButton43.Value = True Then
+                    .Cells(159, col).Value = "34500√3/120√3V CL3P 10VA 36kV"
+                ElseIf Me.OptionButton44.Value = True Then
+                    .Cells(159, col).Value = "34500√3/120√3V N1: 0.5 N2:3P 10VA 36kV"
+                ElseIf Me.OptionButton45.Value = True Then
+                    .Cells(159, col).Value = "34500√3/120√3 V N1:0.2 N2:3P 10VA36kV"
+                ElseIf Me.OptionButton46.Value = True Then
+                    .Cells(159, col).Value = "No Incluido"
+                End If
+            end if 
         '============= C)
             If Me.OptionButton47.Value = True Then
                 .Cells(162, col).Value = "Landis Clase 0.5s RS485"
@@ -499,12 +834,29 @@ End Sub
 
 ' Descripcion de la celda principal (fila n.1)
 Private Function DescripcionCelda() As String
-    Dim kV As String, amp As String, kA As String
-    kV = IIf(Me.OptionButton2.Value, "24kV", "17.5kV")
+    Dim kV As String, amp As String, kA As String, Tipo as string
+    
+    If Me.OptionButton85.Value Then
+        kV = "36kV"
+    ElseIf Me.OptionButton2.Value Then
+        kV = "24kV"
+    Else
+        kV = "17.5kV"
+    End If
+
     amp = IIf(Me.OptionButton6.Value, "630A", "1250A")
     kA = IIf(Me.OptionButton8.Value, "20kA", "25kA")
 
-    DescripcionCelda = "Celda de medida tipo SM6 GBC " & kV & ", " & amp & ", " & kA
+    if Me.OptionButton71.Value Then
+        Tipo = "-D (Entrada por barra - salida por cable) S-Energy "
+    Elseif Me.OptionButton70.Value Then
+        Tipo = "-C (Entrada por cable - salida por cable) S-Energy "
+    Elseif Me.OptionButton69.Value Then
+        Tipo = "-B (Entrada por barra - salida por barra) S-Energy "
+    Elseif Me.OptionButton68.Value Then
+        Tipo = "-A (Entrada por cable - salida por barra S-Energy "
+    End if 
+    DescripcionCelda = "Celda de medida GBC" & Tipo  & amp & ", " & kV 
 End Function
 
 ' Lee el Caption de un control; si el control no existe devuelve ""

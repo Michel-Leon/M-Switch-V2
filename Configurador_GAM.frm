@@ -15,8 +15,6 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 
-
-
 Private Sub UserForm_Initialize()
     'Tama?o de la ventana
     Me.Height = 580
@@ -25,11 +23,18 @@ Private Sub UserForm_Initialize()
     Me.StartUpPosition = 0  ' Manual, para poder controlar posici?n
     Me.Top = (Application.Height - Me.Height) / 2
     Me.Left = (Application.Width - Me.Width) / 2
-    Me.OptionButton1.Value = True
-    Me.OptionButton7.Value = True
-    Me.OptionButton9.Value = True
-    Me.OptionButton10.Value = True
-    Me.OptionButton12.Value = True
+    if Dato1 = "01" then 
+        Me.OptionButton1.Value = True
+        Me.OptionButton7.Value = True
+        Me.OptionButton9.Value = True
+        Me.OptionButton10.Value = True
+        Me.OptionButton12.Value = True
+    elseif Dato1 = "02" then 
+        Me.OptionButton27.Value = True
+        Me.OptionButton28.Value = True
+        Me.OptionButton28.Value = True
+        Me.OptionButton30.Value = True
+    end if
 End Sub
 
 Private Sub SetRef(ByVal isChecked As Boolean, _
@@ -46,42 +51,42 @@ Private Sub SetRef(ByVal isChecked As Boolean, _
     End If
 End Sub
 '============= A)
-Private Sub OptionButton14_Click()
-    SetRef OptionButton14.Value, Me.Rf2, Me.Ct2, "KIT-TH110-01", "1"
-End Sub
-Private Sub OptionButton15_Click()
-    SetRef OptionButton15.Value, Me.Rf2, Me.Ct2, "", ""
-End Sub
+    Private Sub OptionButton14_Click()
+        SetRef OptionButton14.Value, Me.Rf2, Me.Ct2, "KIT-TH110-01", "1"
+    End Sub
+    Private Sub OptionButton15_Click()
+        SetRef OptionButton15.Value, Me.Rf2, Me.Ct2, "", ""
+    End Sub
 '============= B)
-Private Sub OptionButton16_Click()
-    SetRef OptionButton16.Value, Me.Rf3, Me.Ct3, "ZBRTT1", "1"
-End Sub
-Private Sub OptionButton17_Click()
-    SetRef OptionButton17.Value, Me.Rf3, Me.Ct3, "", ""
-End Sub
+    Private Sub OptionButton16_Click()
+        SetRef OptionButton16.Value, Me.Rf3, Me.Ct3, "ZBRTT1", "1"
+    End Sub
+    Private Sub OptionButton17_Click()
+        SetRef OptionButton17.Value, Me.Rf3, Me.Ct3, "", ""
+    End Sub
 '============= C)
-Private Sub OptionButton18_Click()
-    SetRef OptionButton18.Value, Me.Rf4, Me.Ct4, "KIT-ZOCALO-400-SM6-24", "1"
-End Sub
-Private Sub OptionButton19_Click()
-    SetRef OptionButton19.Value, Me.Rf4, Me.Ct4, "KIT-ZOCALO-600-SM6-24", "1"
-End Sub
-Private Sub OptionButton20_Click()
-    SetRef OptionButton20.Value, Me.Rf4, Me.Ct4, "", ""
-End Sub
+    Private Sub OptionButton18_Click()
+        SetRef OptionButton18.Value, Me.Rf4, Me.Ct4, "KIT-ZOCALO-400-SM6-24", "1"
+    End Sub
+    Private Sub OptionButton19_Click()
+        SetRef OptionButton19.Value, Me.Rf4, Me.Ct4, "KIT-ZOCALO-600-SM6-24", "1"
+    End Sub
+    Private Sub OptionButton20_Click()
+        SetRef OptionButton20.Value, Me.Rf4, Me.Ct4, "", ""
+    End Sub
 '============= 2)
-Private Sub OptionButton21_Click()
-    SetRef OptionButton21.Value, Me.Rf1, Me.Ct1, "SE-GAM-0-24KV", "1"
-End Sub
-Private Sub OptionButton22_Click()
-    SetRef OptionButton22.Value, Me.Rf1, Me.Ct1, "SE-GAM-2-24KV", "1"
-End Sub
-Private Sub OptionButton23_Click()
-    SetRef OptionButton23.Value, Me.Rf1, Me.Ct1, "SM61DAJHJ6Z7CGAM0", "1"
-End Sub
-Private Sub OptionButton24_Click()
-    SetRef OptionButton24.Value, Me.Rf1, Me.Ct1, "SM61G2JHJ6Z7CGAM2", "1"
-End Sub
+    Private Sub OptionButton21_Click()
+        SetRef OptionButton21.Value, Me.Rf1, Me.Ct1, "SE-GAM-0-24KV", "1"
+    End Sub
+    Private Sub OptionButton22_Click()
+        SetRef OptionButton22.Value, Me.Rf1, Me.Ct1, "SE-GAM-2-24KV", "1"
+    End Sub
+    Private Sub OptionButton23_Click()
+        SetRef OptionButton23.Value, Me.Rf1, Me.Ct1, "SM61DAJHJ6Z7CGAM0", "1"
+    End Sub
+    Private Sub OptionButton24_Click()
+        SetRef OptionButton24.Value, Me.Rf1, Me.Ct1, "SM61G2JHJ6Z7CGAM2", "1"
+    End Sub
 Private Sub Registar_Click()
     With ThisWorkbook.Sheets("FT GAM 24kV")
         '============= 1)
@@ -89,6 +94,8 @@ Private Sub Registar_Click()
                 .Range("CZ32").Value = "17.5 kV"
             ElseIf Me.OptionButton2.Value = True Then
                 .Range("CZ32").Value = "24 kV"
+            ElseIf Me.OptionButton27.Value = True Then
+                .Range("CZ32").Value = "36 kV"
             End If
         '============= 2)
             If Me.OptionButton3.Value = True Then 'Voltaje de operacion
@@ -97,6 +104,8 @@ Private Sub Registar_Click()
                 .Range("CZ36").Value = "13.2  kV"
             ElseIf Me.OptionButton5.Value = True Then
                 .Range("CZ36").Value = "13.8 kV"
+            ElseIf Me.OptionButton28.Value = True Then
+                .Range("CZ36").Value = "34,5 kV"
             End If
         '============= 3)
             If Me.OptionButton6.Value = True Then 'Corriente
@@ -115,8 +124,23 @@ Private Sub Registar_Click()
                 .Range("DA114").Value = "AC-AFL 12,5kA/1s"
             ElseIf Me.OptionButton13.Value = True Then
                 .Range("DA114").Value = "IAC-AFLR 12,5kA/1s"
+            ElseIf Me.OptionButton30.Value = True Then
+                .Range("DA114").Value = "IAC-AFL 16kA/1s"
+            ElseIf Me.OptionButton29.Value = True Then
+                .Range("DA114").Value = "IAC-AFLR 116kA/1s"
             End If
-
+        ' adicionales que no dependen de la seleccion 
+            IF Dato1 = "01" then
+                .Range("DA86").Value = "1600mm"
+                .Range("DA86").Value = "375mm"
+                .Range("DA86").Value = "1500mm"
+                .Range("DA98").Value = "200KG"
+            elseif Dato2 = "02" then 
+                .Range("DA86").Value = "1600mm"
+                .Range("DA86").Value = "375mm"
+                .Range("DA86").Value = "1500mm"
+                .Range("DA98").Value = "200KG"
+            end if
         '============= Columna destino según posicion (H1=HE, H2=HG ... H9=HU)
             Dim nPos As Long, col As Long
             nPos = Val(Replace(UCase(CStr(posicion)), "H", ""))   'acepta 1..9 o "H1".."H9"
@@ -129,7 +153,7 @@ Private Sub Registar_Click()
             If Me.OptionButton14.Value = True Then
                 .Cells(153, col).Value = "Incluido"
             ElseIf Me.OptionButton15.Value = True Then
-               .Cells(153, col).Value = "No Incluido"
+            .Cells(153, col).Value = "No Incluido"
             End If
         '============= B)
             If Me.OptionButton16.Value = True Then
@@ -144,7 +168,7 @@ Private Sub Registar_Click()
                 .Cells(166, col).Value = "No Incluido"
             End If
         '===== REFERENCIA
-           .Cells(171, col).Value = Me.Rf1.Caption
+        .Cells(171, col).Value = Me.Rf1.Caption
     End With
     MsgBox "Datos Cargados a la ficha tecnica", vbInformation, "Aviso"
     Codigo_unifilar
@@ -155,25 +179,21 @@ End Sub
 Public Sub Codigo_unifilar()
     Dim codigo_GAM As String
     Dato2 = "01"
-    
     If Me.OptionButton25.Value = True Then
         Dato3 = "02"
     ElseIf Me.OptionButton26.Value = True Then
         Dato3 = "01"
     End If
-
     If  Me.OptionButton21.Value = True Or Me.OptionButton22.Value = True Or Me.OptionButton23.Value = True Then
         Dato4 = "01"
     ElseIf  Me.OptionButton24.Value = True Then
         Dato4 = "02"
     End If
-    
     codigo_GAM = "UN_" & Dato1 & Dato2 & Dato3 & Dato4
     If PosicionUnifilarActual = 0 Then
         MsgBox "No se ha definido la posicion (H1-H9) para este bloque.", vbExclamation
         Exit Sub
     End If
-
     Asignar_Posicion_Unifilar PosicionUnifilarActual, codigo_GAM, 17
     msgbox codigo_GAM
 End Sub
@@ -205,12 +225,29 @@ End Sub
 
 ' Descripcion de la celda principal (fila n.1)
 Private Function DescripcionCelda() As String
-    Dim kV As String, amp As String, kA As String
-    kV = IIf(Me.OptionButton2.Value, "24kV", "17.5kV")
+    Dim kV As String, amp As String, kA As String, Tipo as string
+
+     If Me.OptionButton27.Value Then
+        kV = "36kV"
+    ElseIf Me.OptionButton2.Value Then
+        kV = "24kV"
+    Else
+        kV = "17.5kV"
+    End If
     amp = IIf(Me.OptionButton6.Value, "630A", "1250A")
     kA = IIf(Me.OptionButton8.Value, "20kA", "25kA")
 
-    DescripcionCelda = "Celda tipo SM6 GAM " & kV & ", " & amp & ", " & kA
+    if Me.OptionButton21.Value Then
+        Tipo = "sin barraje GAM-0 CTS "
+    Elseif Me.OptionButton23.Value Then
+        Tipo = "sin barraje tipo SM6 GAM-0 "
+    Elseif Me.OptionButton22.Value Then
+        Tipo = "con barraje GAM-2 CTS "
+    Elseif Me.OptionButton24.Value Then
+        Tipo = "con barraje tipo SM6 GAM-2 "
+    End if 
+
+    DescripcionCelda = "Celda Remonte de cables " & kV & ", " & amp & ", " & kA
 End Function
 
 ' Lee el Caption de un control; si el control no existe devuelve ""

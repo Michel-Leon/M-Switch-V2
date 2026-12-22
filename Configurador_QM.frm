@@ -220,8 +220,11 @@ End Sub
         end if 
     End Sub
     Private Sub OptionButton35_Click()
-        SetRef OptionButton35.Value, Me.Rf6, Me.Ct6, "2050151000014", "3"
-       
+        if Dato = "01" THEN 
+            SetRef OptionButton35.Value, Me.Rf6, Me.Ct6, "2050151000014", "3"
+        ElseIf Dato2 = "02" Then
+            SetRef OptionButton35.Value, Me.Rf6, Me.Ct6, "", ""
+        end if 
     End Sub
     Private Sub OptionButton36_Click()
         SetRef OptionButton36.Value, Me.Rf6, Me.Ct6, "2050151000015", "3"
@@ -258,77 +261,108 @@ End Sub
     Private Sub OptionButton44_Click()
         SetRef OptionButton44.Value, Me.Rf11, Me.Ct11, "", ""
     End Sub
-    Private Sub Registar_Click()
-        With ThisWorkbook.Sheets("FT QM")
-            '============= 1)
-                If Me.OptionButton1.Value = True Then 'Voltaje nominal
-                    .Range("CZ32").Value = "17.5 kV"
-                ElseIf Me.OptionButton2.Value = True Then
-                    .Range("CZ32").Value = "24 kV"
-                End If
-            '============= 2)
-                If Me.OptionButton3.Value = True Then 'Voltaje de operacion
-                    .Range("CZ36").Value = "11.4 kV"
-                ElseIf Me.OptionButton4.Value = True Then
-                    .Range("CZ36").Value = "13.2  kV"
-                ElseIf Me.OptionButton5.Value = True Then
-                    .Range("CZ36").Value = "13.8 kV"
-                End If
-            '============= 3)
-                If Me.OptionButton6.Value = True Then 'Corriente
-                    .Range("CZ40").Value = "630 A"
-                ElseIf Me.OptionButton7.Value = True Then
-                    .Range("CZ40").Value = "1250 A"
-                End If
-            '============= 4)
-                If Me.OptionButton8.Value = True Then 'corriente corto
-                    .Range("CZ52").Value = "20 kA/1s"
-                ElseIf Me.OptionButton9.Value = True Then
-                    .Range("CZ52").Value = "25 kA/1S"
-                End If
-            '============= 6)
-                If Me.OptionButton12.Value = True Then
-                    .Range("DA114").Value = "AC-AFL 12,5kA/1s"
-                ElseIf Me.OptionButton13.Value = True Then
-                    .Range("DA114").Value = "IAC-AFLR 12,5kA/1s"
-                End If
-            '============= Columna destino según posicion (H1=HE, H2=HG ... H9=HU)
-                Dim nPos As Long, col As Long
-                nPos = Val(Replace(UCase(CStr(posicion)), "H", ""))   'acepta 1..9 o "H1".."H9"
-                If nPos < 1 Or nPos > 9 Then
-                    MsgBox "Valor de posición no válido: " & posicion, vbExclamation
-                    Exit Sub
-                End If
-                col = .Range("HE1").Column + (nPos - 1) * 2
-            '============= A)
-                If Me.OptionButton14.Value = True Then
-                .Cells(152, col).Value = "Incluido"
-                ElseIf Me.OptionButton15.Value = True Then
-                .Cells(152, col).Value = "No Incluido"
-                End If
-            '============= C)
-                If Me.OptionButton18.Value = True Then
-                    .Cells(153, col).Value = "sensores TH110 x3"
-                ElseIf Me.OptionButton19.Value = True Then
-                    .Cells(153, col).Value = "No Incluido"
-                End If
-            '============= B)
-                If Me.OptionButton16.Value = True Then
-                    .Cells(154, col).Value = "Sensor CL110"
-                ElseIf Me.OptionButton17.Value = True Then
-                    .Cells(154, col).Value = "No Incluido"
-                End If
-            '============= D)
-                If Me.OptionButton20.Value = True Then
-                    .Cells(155, col).Value = "VPIS (2 - 4) KV"
-                ElseIf Me.OptionButton21.Value = True Then
-                    .Cells(155, col).Value = "VPIS (3,4 - 6,3)KV - VPIS (13 - 24kV)"
-                ElseIf Me.OptionButton22.Value = True Then
-                    .Cells(155, col).Value = "VPIS (4-8)KV"
-                ElseIf Me.OptionButton23.Value = True Then
-                    .Cells(155, col).Value = "(9-17)kV"
-                End If
-            '============= E)
+Private Sub Registar_Click()
+    With ThisWorkbook.Sheets("FT QM")
+        '============= 1)
+            If Me.OptionButton1.Value = True Then 'Voltaje nominal
+                .Range("CZ32").Value = "17.5 kV"
+            ElseIf Me.OptionButton2.Value = True Then
+                .Range("CZ32").Value = "24 kV"
+            Elseif Me.OptionButton81.Value = True Then
+                .Range("CZ32").Value = "36 kV"
+            End If
+        '============= 2)
+            If Me.OptionButton3.Value = True Then 'Voltaje de operacion
+                .Range("CZ36").Value = "11.4 kV"
+            ElseIf Me.OptionButton4.Value = True Then
+                .Range("CZ36").Value = "13.2  kV"
+            ElseIf Me.OptionButton5.Value = True Then
+                .Range("CZ36").Value = "13.8 kV"
+            Elseif Me.OptionButton82Value = True Then
+                .Range("CZ36").Value = "34.5 kV"
+            End If
+        '============= 3)
+            If Me.OptionButton6.Value = True Then 'Corriente
+                .Range("CZ40").Value = "630 A"
+            ElseIf Me.OptionButton7.Value = True Then
+                .Range("CZ40").Value = "1250 A"
+            End If
+        '============= 4)
+            If Me.OptionButton8.Value = True Then 'corriente corto
+                .Range("CZ52").Value = "20 kA/1s"
+            ElseIf Me.OptionButton9.Value = True Then
+                .Range("CZ52").Value = "25 kA/1S"
+            End If
+        '============= 5)
+            If Me.OptionButton10.Value = True Then 'corriente corto
+                .Range("CZ56").Value = "95 kV"
+            ElseIf Me.OptionButton83.Value = True Then
+                .Range("CZ56").Value = "170 KV"
+            End If
+        'adicionales que no depende de la seleccion
+            IF Dato1 = "01"
+                .Range("CZ68").Value = "38kV"
+                .Range("CZ72").Value = "52KA"
+                .Range("DA86").Value = "1600 mm"
+                .Range("DA90").Value = "375 mm"
+                .Range("DA94").Value = "940 mm"
+                .Range("DA98").Value = "130 kg"
+            ElseIf Dato1 = "02" Then
+                .Range("CZ68").Value = "70 KV"
+                .Range("CZ72").Value = "41 KA"
+                .Range("DA86").Value = "2250 mm"
+                .Range("DA90").Value = "750 mm"
+                .Range("DA94").Value = "1400 mm"
+                .Range("DA98").Value = "400 KG"
+            end if 
+        '============= 6)
+            If Me.OptionButton12.Value = True Then
+                .Range("DA114").Value = "AC-AFL 12,5kA/1s"
+            ElseIf Me.OptionButton13.Value = True Then
+                .Range("DA114").Value = "IAC-AFLR 12,5kA/1s"
+            ElseIf Me.OptionButton84.Value = True Then
+                .Range("DA114").Value = "IAC-AFL 16kA/1s"
+            ElseIf Me.OptionButton85.Value = True Then
+                .Range("DA114").Value = "IAC-AFLR 16kA/1s"
+            End If
+        '============= Columna destino según posicion (H1=HE, H2=HG ... H9=HU)
+            Dim nPos As Long, col As Long
+            nPos = Val(Replace(UCase(CStr(posicion)), "H", ""))   'acepta 1..9 o "H1".."H9"
+            If nPos < 1 Or nPos > 9 Then
+                MsgBox "Valor de posición no válido: " & posicion, vbExclamation
+                Exit Sub
+            End If
+            col = .Range("HE1").Column + (nPos - 1) * 2
+        '============= A)
+            If Me.OptionButton14.Value = True Then
+            .Cells(152, col).Value = "Incluido"
+            ElseIf Me.OptionButton15.Value = True Then
+            .Cells(152, col).Value = "No Incluido"
+            End If
+        '============= C)
+            If Me.OptionButton18.Value = True Then
+                .Cells(153, col).Value = "sensores TH110 x3"
+            ElseIf Me.OptionButton19.Value = True Then
+                .Cells(153, col).Value = "No Incluido"
+            End If
+        '============= B)
+            If Me.OptionButton16.Value = True Then
+                .Cells(154, col).Value = "Sensor CL110"
+            ElseIf Me.OptionButton17.Value = True Then
+                .Cells(154, col).Value = "No Incluido"
+            End If
+        '============= D)
+            If Me.OptionButton20.Value = True Then
+                .Cells(155, col).Value = "VPIS (2 - 4) KV"
+            ElseIf Me.OptionButton21.Value = True Then
+                .Cells(155, col).Value = "VPIS (3,4 - 6,3)KV - VPIS (13 - 24kV)"
+            ElseIf Me.OptionButton22.Value = True Then
+                .Cells(155, col).Value = "VPIS (4-8)KV"
+            ElseIf Me.OptionButton23.Value = True Then
+                .Cells(155, col).Value = "(9-17)kV"
+            End If
+        '============= E)
+            If Dato1 = "01" then
                 If Me.OptionButton24.Value = True Then
                     .Cells(160, col).Value = "6.3 Amp 10-24kV"
                 ElseIf Me.OptionButton25.Value = True Then
@@ -358,79 +392,106 @@ End Sub
                 ElseIf Me.OptionButton37.Value = True Then
                     .Cells(160, col).Value = "200 Amp 10-24kV"
                 End If
-            '============= F)
-                If Me.OptionButton38.Value = True Then
-                    .Cells(163, col).Value = "Incluido"
-                ElseIf Me.OptionButton39.Value = True Then
-                    .Cells(163, col).Value = "No Incluido"
-                End If
-            '============= G)
-                If Me.OptionButton40.Value = True Then
-                    .Cells(164, col).Value = "Motorizado 120VAC QM"
-                ElseIf Me.OptionButton41.Value = True Then
-                    .Cells(164, col).Value = "No Incluido"
-                End If
-            '============= H)
-                If Me.OptionButton42.Value = True Then
-                    .Cells(166, col).Value = "400mm"
-                ElseIf Me.OptionButton43.Value = True Then
-                    .Cells(166, col).Value = "600mm"
-                ElseIf Me.OptionButton44.Value = True Then
-                    .Cells(166, col).Value = "No Incluido"
-                End If 
-            '===== REFERENCIA
-            .Cells(171, col).Value = Me.Rf1.Caption
-        End With
-        MsgBox "Datos Cargados a la ficha tecnica", vbInformation, "Aviso"
-        Codigo_unifilar
-        Oferta_Tecnica 
-        'cerrar el formulario
-        Unload Me
-    End Sub
-    Public Sub Codigo_unifilar()
-        Dim codigo_QM As String
-        Dato2 = "03"
-        'SENSORES
-        If Me.OptionButton18.Value = True Then
-            Dato3 = "02"
-        ElseIf Me.OptionButton19.Value = True Then
-            Dato3 = "01"
-        End If
-        'ORIENTACION
-        if Me.OptionButton66.Value = True Then
-            Dato4 = "01"
-        elseIf Me.OptionButton67.Value = True Then
-            Dato4 = "02"
-        elseIf Me.OptionButton68.Value = True Then
-            Dato4 = "03"
-        else
-            Dato4 = ""
-        End If
-        ' MOTORIZADO
-        If  Me.OptionButton40.Value = True Then
-            Dato5 = "02"
-        Elseif Me.OptionButton41.Value = True Then
-            Dato5 = "01"
-        end if 
-
-        codigo_QM = "UN_" & Dato1 & Dato2 & Dato3 & Dato4 & Dato5
-        If PosicionUnifilarActual = 0 Then
-            MsgBox "No se ha definido la posicion (H1-H9) para este bloque.", vbExclamation
-            Exit Sub
-        End If
-
-        Asignar_Posicion_Unifilar PosicionUnifilarActual, codigo_QM, 17
-    End Sub
-    Private Function HayActivoEnRango(desde As Integer, hasta As Integer) As Boolean
-        Dim i As Integer
-        For i = desde To hasta
-            If Me.Controls("OptionButton" & i).Value = True Then
-                HayActivoEnRango = True
-                Exit Function
+            Elseif Dato1 = "02" then
+                If Me.OptionButton24.Value = True Then
+                    .Cells(160, col).Value = "6.3 Amp 10-36kV"
+                ElseIf Me.OptionButton25.Value = True Then
+                    .Cells(160, col).Value = "10 Amp 10-36kV"
+                ElseIf Me.OptionButton26.Value = True Then
+                    .Cells(160, col).Value = "16 Amp 10-36kV"
+                ElseIf Me.OptionButton27.Value = True Then
+                    .Cells(160, col).Value = "20 Amp 10-36kV"
+                ElseIf Me.OptionButton28.Value = True Then
+                    .Cells(160, col).Value = "25 Amp 10-36kV"
+                ElseIf Me.OptionButton29.Value = True Then
+                    .Cells(160, col).Value = "31,5 Amp 10-36kV"
+                ElseIf Me.OptionButton30.Value = True Then
+                    .Cells(160, col).Value = "40 Amp 10-36kV"
+                ElseIf Me.OptionButton31.Value = True Then
+                    .Cells(160, col).Value = "50 Amp 10-36kV"
+                ElseIf Me.OptionButton32.Value = True Then
+                    .Cells(160, col).Value = "63 Amp 10-36kV"
+                ElseIf Me.OptionButton33.Value = True Then
+                    .Cells(160, col).Value = "80 Amp 10-36kV"
+                ElseIf Me.OptionButton34.Value = True Then
+                    .Cells(160, col).Value = "100 Amp 10-36kV"
+                ElseIf Me.OptionButton34.Value = True Then
+                    .Cells(160, col).Value = "suministrado por el cliente"
+                end if
+            End if
+        '============= F)
+            If Me.OptionButton38.Value = True Then
+                .Cells(163, col).Value = "Incluido"
+            ElseIf Me.OptionButton39.Value = True Then
+                .Cells(163, col).Value = "No Incluido"
             End If
-        Next i
-        HayActivoEnRango = False
-    End Function
+        '============= G)
+            If Me.OptionButton40.Value = True Then
+                .Cells(164, col).Value = "Motorizado 120VAC QM"
+            ElseIf Me.OptionButton41.Value = True Then
+                .Cells(164, col).Value = "No Incluido"
+            End If
+        '============= H)
+            If Me.OptionButton42.Value = True Then
+                .Cells(166, col).Value = "400mm"
+            ElseIf Me.OptionButton43.Value = True Then
+                .Cells(166, col).Value = "600mm"
+            ElseIf Me.OptionButton44.Value = True Then
+                .Cells(166, col).Value = "No Incluido"
+            End If 
+        '===== REFERENCIA
+        .Cells(171, col).Value = Me.Rf1.Caption
+    End With
+    MsgBox "Datos Cargados a la ficha tecnica", vbInformation, "Aviso"
+    Codigo_unifilar
+    Oferta_Tecnica 
+    'cerrar el formulario
+    Unload Me
+End Sub
+Public Sub Codigo_unifilar()
+    Dim codigo_QM As String
+    Dato2 = "03"
+    'SENSORES
+    If Me.OptionButton18.Value = True Then
+        Dato3 = "02"
+    ElseIf Me.OptionButton19.Value = True Then
+        Dato3 = "01"
+    End If
+    'ORIENTACION
+    if Me.OptionButton66.Value = True Then
+        Dato4 = "01"
+    elseIf Me.OptionButton67.Value = True Then
+        Dato4 = "02"
+    elseIf Me.OptionButton68.Value = True Then
+        Dato4 = "03"
+    else
+        Dato4 = ""
+    End If
+    ' MOTORIZADO
+    If  Me.OptionButton40.Value = True Then
+        Dato5 = "02"
+    Elseif Me.OptionButton41.Value = True Then
+        Dato5 = "01"
+    end if 
+
+    codigo_QM = "UN_" & Dato1 & Dato2 & Dato3 & Dato4 & Dato5
+    If PosicionUnifilarActual = 0 Then
+        MsgBox "No se ha definido la posicion (H1-H9) para este bloque.", vbExclamation
+        Exit Sub
+    End If
+
+    Asignar_Posicion_Unifilar PosicionUnifilarActual, codigo_QM, 17
+End Sub
+Private Function HayActivoEnRango(desde As Integer, hasta As Integer) As Boolean
+    Dim i As Integer
+    For i = desde To hasta
+        If Me.Controls("OptionButton" & i).Value = True Then
+            HayActivoEnRango = True
+            Exit Function
+        End If
+    Next i
+    HayActivoEnRango = False
+End Function
 '========== Registrar en OFERTA TECNICA
 Public Sub Oferta_Tecnica()
     Const TOTAL_REFS As Long = 8           ' Rf1 (celda) ... Rf8 (zocalo)
