@@ -96,6 +96,8 @@ Public Sub Worksheet_Activate()
         With  Me.OLEObjects("TensionIM").Object
             .clear
             .AddItem "24Kv"
+            .AddItem "36kV"
+
         End With
         with  Me.OLEObjects("ApliIM").Object
             .clear
@@ -116,6 +118,7 @@ Public Sub Worksheet_Activate()
         With  Me.OLEObjects("TensionQM").Object
             .clear
             .AddItem "24Kv"
+            .AddItem "36kV"
         End With
         with  Me.OLEObjects("ApliQM").Object
             .clear
@@ -136,6 +139,7 @@ Public Sub Worksheet_Activate()
         With  Me.OLEObjects("TensionGAM").Object
             .clear
             .AddItem "24Kv"
+            .AddItem "36kV"
         End With
         with  Me.OLEObjects("ApliGAM").Object
             .clear
@@ -155,6 +159,7 @@ Public Sub Worksheet_Activate()
         With  Me.OLEObjects("TensionGBC").Object
             .clear
             .AddItem "24Kv"
+            .AddItem "36kV"
         End With
         with  Me.OLEObjects("ApliGBC").Object
             .clear
@@ -182,6 +187,7 @@ Public Sub Worksheet_Activate()
         With Me.OLEObjects("TensionDM1").Object
             .Clear
             .AddItem "24Kv" 
+            .AddItem "36kV"
         End With
         With Me.OLEObjects("ReleDM1").Object
             .Clear

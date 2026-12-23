@@ -24,12 +24,17 @@ Private Sub UserForm_Initialize()
     Me.StartUpPosition = 0  ' Manual, para poder controlar posici?n
     Me.Top = (Application.Height - Me.Height) / 2
     Me.Left = (Application.Width - Me.Width) / 2
+    msgbox Dato1 
     If Dato1 = "01" then
         Me.OptionButton1.Value = True
         Me.OptionButton7.Value = True
         Me.OptionButton9.Value = True
         Me.OptionButton10.Value = True
         Me.OptionButton12.Value = True
+        Me.OptionButton85.Enabled = False
+        Me.OptionButton86.Enabled = False
+        Me.OptionButton87.Enabled = False
+        Me.OptionButton88.Enabled = False
         'A)
             Me.OptionButton14.Caption = "5/5A Clase 0.5s 10VA 17,5kV"
             Me.OptionButton15.Caption = "7.5/5A Clase 0.5s10VA 17,5kV"
@@ -76,10 +81,16 @@ Private Sub UserForm_Initialize()
             Me.OptionButton83.Caption = "11400√3/120√3 CL 0.2 10VA"
             Me.OptionButton40.Caption = "No"
     elseif Dato1 = "02" then
-        Me.OptionButton1.Value = false
-        Me.OptionButton12.Value = false
+        Me.OptionButton1.enabled = false
+        Me.OptionButton2.enabled = false
+        Me.OptionButton3.enabled = false
+        Me.OptionButton4.enabled = false
+        Me.OptionButton5.enabled = false
+        Me.OptionButton12.enabled = false
+        Me.OptionButton13.enabled = false
 
         Me.OptionButton9.Value = True
+        Me.OptionButton74.Value = True
         Me.OptionButton10.Value = True
         Me.OptionButton85.Value = True
         Me.OptionButton86.Value = True
@@ -129,6 +140,7 @@ Private Sub UserForm_Initialize()
             Me.OptionButton82.Visible = false
             Me.OptionButton83.Visible = false
             Me.OptionButton40.Visible = false
+            Me.OptionButton46.Visible = false
            
     end if 
 End Sub
@@ -147,16 +159,32 @@ Private Sub SetRef(ByVal isChecked As Boolean, _
 End Sub
 '============= 1)
     Private Sub OptionButton68_Click()
-        SetRef OptionButton68.Value, Me.Rf1, Me.Ct1, "SE-GBC-A-24KV", "1"
+        if Dato1 = "01" then
+            SetRef OptionButton68.Value, Me.Rf1, Me.Ct1, "SE-GBC-A-24KV", "1"
+        elseif Dato1 = "02" then
+            SetRef OptionButton68.Value, Me.Rf1, Me.Ct1, "SE-GBC-A-36KV", "1"
+        end if 
     End Sub
     Private Sub OptionButton69_Click()
-        SetRef OptionButton69.Value, Me.Rf1, Me.Ct1, "SE-GBC-B-24KV", "1"
+        if Dato1 = "01" then
+            SetRef OptionButton69.Value, Me.Rf1, Me.Ct1, "SE-GBC-B-24KV", "1"
+        elseif Dato1 = "02" then
+            SetRef OptionButton69.Value, Me.Rf1, Me.Ct1, "SE-GBC-B-36KV", "1"
+        end if 
     End Sub
     Private Sub OptionButton70_Click() 
-        SetRef OptionButton70.Value, Me.Rf1, Me.Ct1, "SE-GBC-C-24KV", "1"
+        if Dato1 = "01" then
+            SetRef OptionButton70.Value, Me.Rf1, Me.Ct1, "SE-GBC-C-24KV", "1"
+        elseif Dato1 = "02" then
+            SetRef OptionButton70.Value, Me.Rf1, Me.Ct1, "SE-GBC-C-36KV", "1"
+        end if 
     End Sub
     Private Sub OptionButton71_Click()
-        SetRef OptionButton71.Value, Me.Rf1, Me.Ct1, "SE-GBC-D-24KV", "1"
+        if Dato1 = "01" then
+            SetRef OptionButton71.Value, Me.Rf1, Me.Ct1, "SE-GBC-D-24KV", "1"
+        elseif Dato1 = "02" then
+            SetRef OptionButton71.Value, Me.Rf1, Me.Ct1, "SE-GBC-C-36KV", "1"
+        end if 
     End Sub
 '============= A)
     Private Sub OptionButton14_Click()
@@ -171,108 +199,126 @@ End Sub
             setRef optionButton15.value, Me.Rf2, Me.Ct2,"CTMT_17,5_7.5/5_0.5S_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton15.value, Me.Rf2, Me.Ct2,"CTMT_34,5_7.5/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton16_Click()
         if Dato1 = "01" then 
             setRef optionButton16.value, Me.Rf2, Me.Ct2,"CTMT_17,5_10/5_0.5S_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton16.value, Me.Rf2, Me.Ct2,"CTMT_34,5_10/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton17_Click()
         if Dato1 = "01" then 
             setRef optionButton17.value, Me.Rf2, Me.Ct2,"CTMT_17,5_15/5_0.5S_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton17.value, Me.Rf2, Me.Ct2,"CTMT_34,5_15/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton18_Click()
         if Dato1 = "01" then 
             setRef optionButton18.value, Me.Rf2, Me.Ct2,"CTMT_17,5_20/5_0.5S_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton18.value, Me.Rf2, Me.Ct2,"CTMT_34,5_20/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton19_Click()
         if Dato1 = "01" then 
             setRef optionButton19.value, Me.Rf2, Me.Ct2,"CTMT_17,5_25/5_0.5S_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton19.value, Me.Rf2, Me.Ct2,"CTMT_34,5_25/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton20_Click()
         if Dato1 = "01" then 
             setRef optionButton20.value, Me.Rf2, Me.Ct2,"CTMT_17,5_30/5_0.5S_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton20.value, Me.Rf2, Me.Ct2,"CTMT_34,5_30/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton21_Click()
         if Dato1 = "01" then 
             setRef optionButton21.value, Me.Rf2, Me.Ct2,"CTMT_17,5_40/5_0.5S_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton21.value, Me.Rf2, Me.Ct2,"CTMT_34,5_40/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton22_Click()
         if Dato1 = "01" then 
             setRef optionButton22.value, Me.Rf2, Me.Ct2,"CTMT_17,5_50/5_5P20_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton22.value, Me.Rf2, Me.Ct2,"CTMT_34,5_50/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton23_Click()
         if Dato1 = "01" then 
             setRef optionButton23.value, Me.Rf2, Me.Ct2,"CTMT_17,5_60/5_0.5S_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton23.value, Me.Rf2, Me.Ct2,"CTMT_34,5_60/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton24_Click()
         if Dato1 = "01" then 
-        setRef optionButton24.value, Me.Rf2, Me.Ct2,"CTMT_17,5_70/5_0.5S_BR","3"
-    elseif Dato1 = "02" then
-        setRef optionButton24.value, Me.Rf2, Me.Ct2,"CTMT_34,5_70/5_0.5S_BR","3"
+            setRef optionButton24.value, Me.Rf2, Me.Ct2,"CTMT_17,5_70/5_0.5S_BR","3"
+        elseif Dato1 = "02" then
+            setRef optionButton24.value, Me.Rf2, Me.Ct2,"CTMT_34,5_70/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton25_Click()
         if Dato1 = "01" then 
             setRef optionButton25.value, Me.Rf2, Me.Ct2,"CTMT_17,5_80/5_0.5S_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton25.value, Me.Rf2, Me.Ct2,"CTMT_34,5_80/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton26_Click()
         if Dato1 = "01" then 
             setRef optionButton26.value, Me.Rf2, Me.Ct2,"CTMT_17,5_100/5_0.2S_BR","3"
         elseif Dato1 = "02" then
             setRef optionButton26.value, Me.Rf2, Me.Ct2,"CTMT_34,5_100/5_0.5S_BR","3"
+        end if 
     end sub
     Private Sub OptionButton27_Click()
         if Dato1 = "01" then 
             SetRef OptionButton27.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_100/5_0.5S_BR", "3"
         elseif Dato1 = "02" then
             setRef optionButton27.value, Me.Rf2, Me.Ct2, "CTMT_34,5_100/5_0.5S_BR","3"
+        end if 
     End Sub
     Private Sub OptionButton28_Click()
         if Dato1 = "01" then 
             SetRef OptionButton28.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_7.5/5_0.2s_BR", "3"
         elseif Dato1 = "02" then
             setRef optionButton28.value, Me.Rf2, Me.Ct2, "CTMT_34,5_5/5_0.2S_BR","3"
+        end if 
     End Sub
     Private Sub OptionButton29_Click()
         if Dato1 = "01" then 
             SetRef OptionButton29.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_10/5_0.2s_BR", "3"
         elseif Dato1 = "02" then
             setRef optionButton29.value, Me.Rf2, Me.Ct2, "CTMT_34,5_10/5_0.2S_BR", "3"
+        end if 
     End Sub
     Private Sub OptionButton30_Click()
         if Dato1 = "01" then 
             SetRef OptionButton30.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_15/5_0.2s_BR", "3"
         elseif Dato1 = "02" then
             setRef optionButton30.value, Me.Rf2, Me.Ct2, "CTMT_34,5_20/5_0.2S_BR","3"
+        end if 
     End Sub
     Private Sub OptionButton31_Click()
         if Dato1 = "01" then 
             SetRef OptionButton31.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_20/5_0.2s_BR", "3"
         elseif Dato1 = "02" then
             setRef optionButton31.value, Me.Rf2, Me.Ct2, "CTMT_34,5_25/5_0.2S_BR","3"
+        end if 
     End Sub
     Private Sub OptionButton32_Click()
         if Dato1 = "01" then 
             SetRef OptionButton32.Value, Me.Rf2, Me.Ct2, "CTMT_17,5_25/5_0.2s_BR", "3"
         elseif Dato1 = "02" then
             setRef optionButton32.value, Me.Rf2, Me.Ct2, "CTMT_34,5_30/5_0.2S_BR","3"
+        end if 
     End Sub
     Private Sub OptionButton33_Click()
         if Dato1 = "01" then 
@@ -341,36 +387,36 @@ End Sub
     Private Sub OptionButton42_Click()
         if Dato1 = "01" then
             SetRef OptionButton42.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.5_BR", "3"
-        elseif Dato1 ="02" then
+        elseif Dato1 = "02" then
             SetRef OptionButton42.Value, Me.Rf3, Me.Ct3, "PTMT_34,5_13,2/120_0.5_AL", "3"
         end if
     End Sub
     Private Sub OptionButton43_Click()
         if Dato1 = "01" then
             SetRef OptionButton43.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_3P_BR", "3"
-        elseif Dato = "02" then
-            SetRef OptionButton43.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_3P_BR", "3"
+        elseif Dato1 = "02" then
+            SetRef OptionButton43.Value, Me.Rf3, Me.Ct3, "PTMT_34,5_13,2/120_3P_BR", "3"
         end if 
     End Sub
     Private Sub OptionButton44_Click()
         if Dato1 = "01" then
             SetRef OptionButton44.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.5_3P_BR", "3"
-        elseif Dato = "02" then
+        elseif Dato1 = "02" then
             SetRef OptionButton44.Value, Me.Rf3, Me.Ct3, "PTMT_34,5_13,2/120_3P_AL", "3"
         end if 
     End Sub
     Private Sub OptionButton45_Click()
         if Dato1 = "01" then
             SetRef OptionButton45.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,2/120_0.2_3P_BR", "3"
-        elseif Dato = "02" then
+        elseif Dato1 = "02" then
            SetRef OptionButton45.Value, Me.Rf3, Me.Ct3, "PTMT_34,5_13,2/120_0.5_3P_BR", "3" 
         end if
     End Sub
     Private Sub OptionButton74_Click()
         if Dato1 = "01" then 
             SetRef OptionButton74.Value, Me.Rf3, Me.Ct3, "PTMT_17,5_13,8/120_0.2_BR", "3"
-        elseif Dato = "02" then
-            SetRef OptionButton74.Value, Me.Rf3, Me.Ct3, "PTMT_34,5_13,2/120_0.2_3P_BR", "3"
+        elseif Dato1 = "02" then
+            SetRef OptionButton74.Value, Me.Rf3, Me.Ct3, "", ""
         end if 
     End Sub
     private Sub OptionButton75_Click()
@@ -516,6 +562,7 @@ Private Sub Registar_Click()
             End If
         '=== ADICIONALES QUE NO DEPENDEN DE LA SELECCION
             IF Dato1 = "01" then
+                .Range("N9").Value = "Ficha técnica celda de medida GBC 24KV"
                 .Range("CZ68").Value = "38KV"
                 .Range("CZ72").Value = "52KA"
                 .Range("DA86").Value = "2000 mm"
@@ -523,6 +570,7 @@ Private Sub Registar_Click()
                 .Range("DA86").Value = "1400 mm"
                 .Range("DA98").Value = ""
             elseif Dato2 = "02" then 
+                .Range("N9").Value = "Ficha técnica celda de medida GBC 36KV"
                 .Range("CZ68").Value = "70 KV"
                 .Range("CZ72").Value = "41 KA"
                 .Range("DA86").Value = "2250 mm"

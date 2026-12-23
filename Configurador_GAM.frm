@@ -17,23 +17,37 @@ Attribute VB_Exposed = False
 
 Private Sub UserForm_Initialize()
     'Tama?o de la ventana
-    Me.Height = 580
+    Me.Height = 570
     Me.Width = 932
      ' Centrar en la pantalla
     Me.StartUpPosition = 0  ' Manual, para poder controlar posici?n
     Me.Top = (Application.Height - Me.Height) / 2
     Me.Left = (Application.Width - Me.Width) / 2
+    msgbox Dato1 
     if Dato1 = "01" then 
         Me.OptionButton1.Value = True
         Me.OptionButton7.Value = True
         Me.OptionButton9.Value = True
         Me.OptionButton10.Value = True
         Me.OptionButton12.Value = True
+
+        Me.OptionButton27.Enabled = false
+        Me.OptionButton28.Enabled = false
+        Me.OptionButton29.Enabled = false
+        Me.OptionButton30.Enabled = false
     elseif Dato1 = "02" then 
         Me.OptionButton27.Value = True
         Me.OptionButton28.Value = True
         Me.OptionButton28.Value = True
         Me.OptionButton30.Value = True
+
+        Me.OptionButton1.Enabled = false
+        Me.OptionButton2.Enabled = false
+        Me.OptionButton3.Enabled = false
+        Me.OptionButton4.Enabled = false
+        Me.OptionButton5.Enabled = false
+        Me.OptionButton12.Enabled = false
+        Me.OptionButton13.Enabled = false
     end if
 End Sub
 
@@ -76,16 +90,32 @@ End Sub
     End Sub
 '============= 2)
     Private Sub OptionButton21_Click()
-        SetRef OptionButton21.Value, Me.Rf1, Me.Ct1, "SE-GAM-0-24KV", "1"
+        if Dato1 = "01" then
+            SetRef OptionButton21.Value, Me.Rf1, Me.Ct1, "SE-GAM-0-24KV", "1"
+        ElseIf Dato1 = "02" Then
+            SetRef OptionButton21.Value, Me.Rf1, Me.Ct1, "SE-GAM-0-36KV", "1"
+        end if 
     End Sub
     Private Sub OptionButton22_Click()
-        SetRef OptionButton22.Value, Me.Rf1, Me.Ct1, "SE-GAM-2-24KV", "1"
+        if Dato1 = "01" then
+            SetRef OptionButton22.Value, Me.Rf1, Me.Ct1, "SE-GAM-2-24KV", "1"
+        ElseIf Dato1 = "02" Then
+            SetRef OptionButton22.Value, Me.Rf1, Me.Ct1, "SE-GAM-2-36KV", "1"
+        end if 
     End Sub
     Private Sub OptionButton23_Click()
-        SetRef OptionButton23.Value, Me.Rf1, Me.Ct1, "SM61DAJHJ6Z7CGAM0", "1"
+        if Dato1 = "01" then
+            SetRef OptionButton23.Value, Me.Rf1, Me.Ct1, "SM61DAJHJ6Z7CGAM0", "1"
+        ElseIf Dato1 = "02" Then
+            SetRef OptionButton23.Value, Me.Rf1, Me.Ct1, "SM62DA0DJ5R6BGAM0", "1"
+        end if 
     End Sub
     Private Sub OptionButton24_Click()
-        SetRef OptionButton24.Value, Me.Rf1, Me.Ct1, "SM61G2JHJ6Z7CGAM2", "1"
+        if Dato1 = "01" then
+            SetRef OptionButton24.Value, Me.Rf1, Me.Ct1, "SM61G2JHJ6Z7CGAM2", "1"
+        ElseIf Dato1 = "02" Then
+            SetRef OptionButton24.Value, Me.Rf1, Me.Ct1, "SM62G10DJ6R6BGAM2", "1"
+        end if 
     End Sub
 Private Sub Registar_Click()
     With ThisWorkbook.Sheets("FT GAM 24kV")
@@ -222,7 +252,6 @@ Public Sub Oferta_Tecnica()
     ' Sin lineas por defecto: solo la celda + accesorios seleccionados
     RegistrarCeldaEnOferta DescripcionCelda(), refs, cants
 End Sub
-
 ' Descripcion de la celda principal (fila n.1)
 Private Function DescripcionCelda() As String
     Dim kV As String, amp As String, kA As String, Tipo as string
@@ -249,7 +278,6 @@ Private Function DescripcionCelda() As String
 
     DescripcionCelda = "Celda Remonte de cables " & kV & ", " & amp & ", " & kA
 End Function
-
 ' Lee el Caption de un control; si el control no existe devuelve ""
 Private Function CaptionDe(ByVal nombre As String) As String
     On Error Resume Next

@@ -24,7 +24,8 @@ Private Sub UserForm_Initialize()
     Me.StartUpPosition = 0  ' Manual, para poder controlar posici?n
     Me.Top = (Application.Height - Me.Height) / 2
     Me.Left = (Application.Width - Me.Width) / 2
-    if Dato1 = "01"
+    'msgbox Dato1
+    if Dato1 = "01" THEN  
         Me.OptionButton1.Value = True
         Me.OptionButton7.Value = True
         Me.OptionButton9.Value = True
@@ -42,6 +43,13 @@ Private Sub UserForm_Initialize()
         Me.OptionButton66.Value = True
         Me.Rf1.Caption = "SM61Q3JHH6Z7CQMES"
         Me.Ct1.Caption = "1"
+        Me.OptionButton81.Enabled = false
+        Me.OptionButton82.Enabled = false
+        Me.OptionButton83.Enabled = false
+        Me.OptionButton84.Enabled = false
+        Me.OptionButton85.Enabled = false
+        Me.OptionButton86.Enabled = false
+        Me.OptionButton87.Enabled = false
         'CAMBIAR CAPTION E)
         Me.OptionButton24.Caption = "6.3 Amp 10-24kV"
         Me.OptionButton25.Caption = "10 Amp 10-24kV"
@@ -59,7 +67,7 @@ Private Sub UserForm_Initialize()
         Me.OptionButton37.Caption = "200 Amp 10-24kV"
         Me.OptionButton45.Caption = "Suministrado del cliente"
 
-    ElseIf Dato2 = "02" Then
+    ElseIf Dato1 = "02" Then
         Me.OptionButton1.Value = false
         Me.OptionButton10.Value = false
         Me.OptionButton12.Value = false
@@ -70,11 +78,21 @@ Private Sub UserForm_Initialize()
         Me.OptionButton4.Enabled = false
         Me.OptionButton5.Enabled = false
         Me.OptionButton10.Enabled = false
+        Me.OptionButton12.Enabled = false
+        Me.OptionButton13.Enabled = false
+        Me.OptionButton20.Enabled = false
+        Me.OptionButton21.Enabled = false
+        Me.OptionButton22.Enabled = false
+        Me.OptionButton23.Enabled = false
 
-        Me.OptionButton34.Value = True
+        Me.OptionButton35.Value = True
         Me.OptionButton81.Value = True
+        Me.OptionButton82.Value = True
         Me.OptionButton83.Value = True
         Me.OptionButton84.Value = True
+        Me.OptionButton87.Value = True
+        Me.Rf1.Caption = "SM62Q70DH6Z7CQMES"
+        Me.Ct1.Caption = "1"
 
         Me.OptionButton24.Caption = "6.3 Amp 20-36kV"
         Me.OptionButton25.Caption = "10 Amp 20-36kV"
@@ -89,10 +107,10 @@ Private Sub UserForm_Initialize()
         Me.OptionButton34.Caption = "100 Amp 20-36kV"
 
         Me.OptionButton35.Caption = "Suministrado del cliente"
-        Me.OptionButton36.visble = false
-        Me.OptionButton37.visble = false
-        Me.OptionButton45.visble = false
-        
+        Me.OptionButton36.visible = false 
+        Me.OptionButton37.visible = false
+        Me.OptionButton45.visible = false
+    END IF
 End Sub
 Private Sub SetRef(ByVal isChecked As Boolean, _
                     ByRef refCtl As MSForms.Label, _
@@ -141,88 +159,91 @@ End Sub
     Private Sub OptionButton23_Click()
         SetRef OptionButton23.Value, Me.Rf5, Me.Ct5, "", ""
     End Sub
+    Private Sub OptionButton86_Click()
+        SetRef OptionButton86.Value, Me.Rf5, Me.Ct5, "VPI62404", "1"
+    End Sub
 '============= E)
     Private Sub OptionButton24_Click()
-        if Dato1 = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton24.Value, Me.Rf6, Me.Ct6, "2050151000003", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton24.Value, Me.Rf6, Me.Ct6, "2050151000202", "3"
         end if 
     End Sub
     Private Sub OptionButton25_Click()
-        if Dato1 = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton25.Value, Me.Rf6, Me.Ct6, "2050151000004", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton25.Value, Me.Rf6, Me.Ct6, "2050151000204", "3"
         End if 
     End Sub
     Private Sub OptionButton26_Click()
-        if Dato1 = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton26.Value, Me.Rf6, Me.Ct6, "2050151000005", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton26.Value, Me.Rf6, Me.Ct6, "2050151000205", "3"
         end if 
     End Sub
     Private Sub OptionButton27_Click()
-        if Dato1 = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton27.Value, Me.Rf6, Me.Ct6, "2050151000006", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton27.Value, Me.Rf6, Me.Ct6, "2050151000006", "3"
         end if 
     End Sub
     Private Sub OptionButton28_Click()
-        if Dato1 = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton28.Value, Me.Rf6, Me.Ct6, "2050151000007", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton28.Value, Me.Rf6, Me.Ct6, "2050151000206", "3"
         end if 
     End Sub
     Private Sub OptionButton29_Click()
-        if Dato = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton29.Value, Me.Rf6, Me.Ct6, "2050151000008", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton29.Value, Me.Rf6, Me.Ct6, "2050151000208", "3"
             end if 
     End Sub
     Private Sub OptionButton30_Click()
-        if Dato = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton30.Value, Me.Rf6, Me.Ct6, "2050151000009", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton30.Value, Me.Rf6, Me.Ct6, "2050151000209", "3"
         end if 
     End Sub
     Private Sub OptionButton31_Click()
-        if Dato = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton31.Value, Me.Rf6, Me.Ct6, "2050151000010", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton31.Value, Me.Rf6, Me.Ct6, "2050151000210", "3"
         end if 
     End Sub
     Private Sub OptionButton32_Click()
-        if Dato = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton32.Value, Me.Rf6, Me.Ct6, "2050151000011", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton32.Value, Me.Rf6, Me.Ct6, "2050151000211", "3"
         end if 
     End Sub
     Private Sub OptionButton33_Click()
-        if Dato = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton33.Value, Me.Rf6, Me.Ct6, "2050151000012", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
              SetRef OptionButton33.Value, Me.Rf6, Me.Ct6, "2050151000212", "3"
         end if 
     End Sub
     Private Sub OptionButton34_Click()
-        if Dato = "01"
+        if Dato1 = "01" Then
             SetRef OptionButton34.Value, Me.Rf6, Me.Ct6, "2050151000013", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton34.Value, Me.Rf6, Me.Ct6, "2050151000213", "3"
         end if 
     End Sub
     Private Sub OptionButton35_Click()
-        if Dato = "01" THEN 
+        if Dato1 = "01" THEN 
             SetRef OptionButton35.Value, Me.Rf6, Me.Ct6, "2050151000014", "3"
-        ElseIf Dato2 = "02" Then
+        ElseIf Dato1 = "02" Then
             SetRef OptionButton35.Value, Me.Rf6, Me.Ct6, "", ""
         end if 
     End Sub
@@ -277,8 +298,8 @@ Private Sub Registar_Click()
             ElseIf Me.OptionButton4.Value = True Then
                 .Range("CZ36").Value = "13.2  kV"
             ElseIf Me.OptionButton5.Value = True Then
-                .Range("CZ36").Value = "13.8 kV"
-            Elseif Me.OptionButton82Value = True Then
+                .Range("CZ36").Value = "13.8 kV"  
+            Elseif Me.OptionButton82.Value = True Then
                 .Range("CZ36").Value = "34.5 kV"
             End If
         '============= 3)
@@ -300,7 +321,8 @@ Private Sub Registar_Click()
                 .Range("CZ56").Value = "170 KV"
             End If
         'adicionales que no depende de la seleccion
-            IF Dato1 = "01"
+            IF Dato1 = "01" then 
+                .Range("N9").Value = "Ficha técnica celda de proteccion QM 24KV"
                 .Range("CZ68").Value = "38kV"
                 .Range("CZ72").Value = "52KA"
                 .Range("DA86").Value = "1600 mm"
@@ -308,6 +330,7 @@ Private Sub Registar_Click()
                 .Range("DA94").Value = "940 mm"
                 .Range("DA98").Value = "130 kg"
             ElseIf Dato1 = "02" Then
+                .Range("N9").Value = "Ficha técnica celda de proteccion QM 36KV"
                 .Range("CZ68").Value = "70 KV"
                 .Range("CZ72").Value = "41 KA"
                 .Range("DA86").Value = "2250 mm"

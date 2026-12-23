@@ -23,7 +23,7 @@ Private Sub UserForm_Initialize()
     Me.Left = (Application.Width - Me.Width) / 2
    ' MsgBox Dato1
 
-    If Resultado_IM = "1" Then
+   ' If Resultado_IM = "1" Then
         IF Dato1 = "01" then
             Me.OptionButton1.Value = True
             Me.OptionButton7.Value = True
@@ -40,6 +40,12 @@ Private Sub UserForm_Initialize()
             Me.OptionButton66.Value = True ' conexion a al izquierda
             Me.Rf1.Caption = "SM61N3JHC6Z7CIMES"
             Me.Ct1.Caption = "1"
+            Me.OptionButton69.Enabled = false
+            Me.OptionButton70.Enabled = false
+            Me.OptionButton71.Enabled = false
+            Me.OptionButton72.Enabled = false
+            Me.OptionButton73.Enabled = false
+            Me.OptionButton74.Enabled = false
         ElseIf Dato1 = "02" Then 
             Me.OptionButton1.Value = false
             Me.OptionButton69.Value = True
@@ -56,8 +62,19 @@ Private Sub UserForm_Initialize()
             Me.OptionButton74.Value = True
             Me.Rf1.Caption = "SM62N70DC6Z7CIMES"
             Me.Ct1.Caption = "1"
+            Me.OptionButton1.Enabled = false
+            Me.OptionButton2.Enabled = false
+            Me.OptionButton3.Enabled = false
+            Me.OptionButton4.Enabled = false
+            Me.OptionButton5.Enabled = false
+            Me.OptionButton12.Enabled = false
+            Me.OptionButton13.Enabled = false
+            Me.OptionButton20.Enabled = false
+            Me.OptionButton21.Enabled = false
+            Me.OptionButton22.Enabled = false
+            Me.OptionButton23.Enabled = false
         end if 
-    End If
+    'End If
     
 End Sub
 Private Sub SetRef(ByVal isChecked As Boolean, _
@@ -181,6 +198,7 @@ Private Sub Registar_Click()
             End If
         '======ADICIONAL FUERA DE SELECCION 
             IF Dato1 = "01" then
+                .Range("N9").Value = "Ficha técnica celda de proteccion IM 24KV"
                 .Range("CZ56").value = "95KV"
                 .Range("CZ68").value = "38KV"
                 .Range("CZ68").value = "52KA"
@@ -189,6 +207,7 @@ Private Sub Registar_Click()
                 .Range("DA94").value = "940mm"
                 .Range("DA98").value = "120kg"
             ElseIf Dato1 = "02" Then
+                .Range("N9").Value = "Ficha técnica celda de proteccion IM 36KV"
                 .Range("CZ56").value = "170 KV"
                 .Range("CZ68").value = "70 KV"
                 .Range("CZ68").value = "41 KA"
